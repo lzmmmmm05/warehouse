@@ -23,8 +23,7 @@
         </environment>
     </environments>
 
-    <!-- 映射文件 -->
+    <!-- 各业务模块的 Mapper XML 放入 mappers/ 后在这里注册 -->
     <mappers>
-        <mapper resource="mappers/BookMapper.xml"/>
     </mappers>
 </configuration>
