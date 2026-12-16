@@ -1,39 +1,72 @@
-target/
-!.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
-.kotlin
+# ============================================================
+# warehouse 项目 .gitignore
+# 只提交：源码、pom.xml、资源模板/配置、SQL 脚本
+# 不提交：构建产物、IDE 个人配置、本机数据库口令、日志、临时文件
+# ============================================================
 
-### IntelliJ IDEA ###
-.idea/modules.xml
-.idea/jarRepositories.xml
-.idea/compiler.xml
-.idea/libraries/
-*.iws
+# ---------- 1. Maven / Java 构建产物 ----------
+target/
+out/
+build/
+*.class
+*.war
+*.ear
+pom.xml.versionsBackup
+dependency-reduced-pom.xml
+
+# ---------- 2. IDE / 编辑器个人配置（每人环境不同，不共享） ----------
+.idea/
 *.iml
 *.ipr
-
-### Eclipse ###
-.apt_generated
+*.iws
+.vscode/
+.settings/
+.project
 .classpath
 .factorypath
-.project
-.settings
+.apt_generated/
 .springBeans
-.sts4-cache
+.sts4-cache/
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
+# ---------- 3. 日志、JVM 崩溃日志、临时文件 ----------
+logs/
+log/
+*.log
+*.log.*
+_temp/
+temp/
+tmp/
+*.tmp
+*.bak
+*.orig
+*.swp
+*~
+hs_err_pid*
+replay_pid*
 
-### VS Code ###
-.vscode/
+# ---------- 4. 本机数据库口令 / 密钥（每人环境不同） ----------
+# db.properties 不提交；复制 db.properties.example 为 db.properties 后填自己的账号
+db.properties
+.env
+.env.*
+*.local
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
 
-### Mac OS ###
+# ---------- 5. 操作系统杂项 ----------
 .DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- 6. 前端依赖与构建产物（若后续新增页面工程） ----------
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+.eslintcache
+
+# ---------- 7. 本地工具目录（不共享） ----------
+.workbuddy/

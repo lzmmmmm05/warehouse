@@ -4,9 +4,10 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>org.example</groupId>
+    <groupId>com.tianshi</groupId>
     <artifactId>warehouse</artifactId>
     <version>1.0-SNAPSHOT</version>
+    <packaging>war</packaging>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
@@ -15,32 +16,76 @@
     </properties>
 
     <dependencies>
-        <!-- MyBatis 核心依赖 -->
-        <dependency>
-            <groupId>org.mybatis</groupId>
-            <artifactId>mybatis</artifactId>
-            <version>3.5.9</version>
-        </dependency>
-        <!-- MySQL 驱动 -->
-        <dependency>
-            <groupId>mysql</groupId>
-            <artifactId>mysql-connector-java</artifactId>
-            <version>8.0.33</version>
-        </dependency>
-        <!-- Lombok：@Data 自动生成 getter/setter/toString -->
-        <dependency>
-            <groupId>org.projectlombok</groupId>
-            <artifactId>lombok</artifactId>
-            <version>1.18.26</version>
-            <scope>provided</scope>
-        </dependency>
-        <!-- JUnit 4 单元测试 -->
+        <!-- JUnit 单元测试（文档 4.13.1，取 4.13.2 修复版） -->
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
             <version>4.13.2</version>
             <scope>test</scope>
         </dependency>
-    </dependencies>
 
+        <!-- MySQL 驱动：本机 MySQL 8.4 需用 8.x（文档 5.1.10 只支持 MySQL 5.x；
+             改用官方新坐标 com.mysql:mysql-connector-j） -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <version>8.0.33</version>
+        </dependency>
+
+        <!-- MyBatis-Plus（内含 MyBatis 3.5.19） -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus</artifactId>
+            <version>3.5.12</version>
+        </dependency>
+
+        <!-- 分页插件依赖（配合 MyBatis-Plus 3.5.12） -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-jsqlparser-4.9</artifactId>
+            <version>3.5.12</version>
+        </dependency>
+
+        <!-- Spring 事务管理，5.3.x 支持 JDK 17 -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-tx</artifactId>
+            <version>5.3.39</version>
+        </dependency>
+
+        <!-- SLF4J 日志门面 + reload4j 绑定（文档的 log4j 1.2.17 与 slf4j-log4j12 1.7.36
+             实际会迁到 reload4j，统一用 reload4j：包名仍是 org.apache.log4j，兼容 log4j.properties） -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>1.7.36</version>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-reload4j</artifactId>
+            <version>1.7.36</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.46</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- reload4j：log4j 1.2.x 的维护版分支，兼容 log4j.properties（JDK 17 可正常使用） -->
+        <dependency>
+            <groupId>ch.qos.reload4j</groupId>
+            <artifactId>reload4j</artifactId>
+            <version>1.2.27</version>
+        </dependency>
+
+        <!-- Servlet API：本机 Tomcat 9 使用 javax.servlet 4.0（文档 2.5 已过时） -->
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>javax.servlet-api</artifactId>
+            <version>4.0.1</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
 </project>
