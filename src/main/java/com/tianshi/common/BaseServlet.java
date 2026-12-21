@@ -106,6 +106,26 @@ public abstract class BaseServlet extends BaseHttpServlet {
         }
     }
 
+    // ------------------------------------------------------------ 分页（pageNum 从 1 开始，pageSize 上限 100）
+
+    protected int pageNum(HttpServletRequest req) {
+        return Math.max(intParam(req, "pageNum", 1), 1);
+    }
+
+    protected int pageSize(HttpServletRequest req) {
+        int size = intParam(req, "pageSize", 10);
+        return Math.min(Math.max(size, 1), 100);
+    }
+
+    protected int offset(int pageNum, int pageSize) {
+        return (pageNum - 1) * pageSize;
+    }
+
+    /** 常用：一页查询的 offset，配合 pageSize(req) 使用 */
+    protected int offset(HttpServletRequest req) {
+        return offset(pageNum(req), pageSize(req));
+    }
+
     protected Long requiredId(HttpServletRequest req) {
         long id = longParam(req, "id", -1L);
         if (id <= 0) {

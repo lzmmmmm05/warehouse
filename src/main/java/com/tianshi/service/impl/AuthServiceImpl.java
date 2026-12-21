@@ -3,11 +3,9 @@ package com.tianshi.service.impl;
 import com.tianshi.common.BizException;
 import com.tianshi.common.Code;
 import com.tianshi.dao.MenuDao;
-import com.tianshi.dao.OperLogDao;
 import com.tianshi.dao.RoleDao;
 import com.tianshi.dao.UserDao;
 import com.tianshi.entity.Menu;
-import com.tianshi.entity.OperLog;
 import com.tianshi.entity.Role;
 import com.tianshi.entity.User;
 import com.tianshi.service.AuthService;
@@ -41,7 +39,6 @@ public class AuthServiceImpl implements AuthService {
             if (!PasswordUtil.matches(password, user.getSalt(), user.getPassword())) {
                 throw new BizException(Code.BAD_CREDENTIALS, "用户名或密码错误");
             }
-            recordLog(session.getMapper(OperLogDao.class), username, "auth", "登录");
             session.commit();
             // 会话里不放密码与盐
             user.setPassword(null);
@@ -87,7 +84,6 @@ public class AuthServiceImpl implements AuthService {
             if (role != null && user.getId() != null) {
                 roleDao.insertUserRole(user.getId(), role.getId());
             }
-            recordLog(session.getMapper(OperLogDao.class), name, "auth", "注册");
             session.commit();
 
             user.setPassword(null);
@@ -119,14 +115,5 @@ public class AuthServiceImpl implements AuthService {
         try (SqlSession session = MybatisUtil.getSession()) {
             return session.getMapper(MenuDao.class).selectMenusByUserId(userId);
         }
-    }
-
-    private void recordLog(OperLogDao dao, String username, String module, String operation) {
-        OperLog log = new OperLog();
-        log.setUsername(username);
-        log.setModule(module);
-        log.setOperation(operation);
-        log.setCreateTime(new Date());
-        dao.insert(log);
     }
 }

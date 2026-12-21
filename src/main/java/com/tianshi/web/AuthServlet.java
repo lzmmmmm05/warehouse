@@ -9,6 +9,7 @@ import com.tianshi.entity.Menu;
 import com.tianshi.entity.User;
 import com.tianshi.service.AuthService;
 import com.tianshi.service.impl.AuthServiceImpl;
+import com.tianshi.util.LogUtil;
 
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServletRequest;
@@ -48,6 +49,7 @@ public class AuthServlet extends BaseServlet {
         Set<String> perms = authService.listPerms(user.getId());
         List<Menu> menus = authService.listMenus(user.getId());
         SessionUtil.login(req, user, roleCodes, perms);
+        LogUtil.record(req, "auth", "登录");
         return Result.ok("登录成功", buildLoginData(user, roleCodes, perms, menus));
     }
 
@@ -57,6 +59,7 @@ public class AuthServlet extends BaseServlet {
         String realName = param(req, "realName");
         String phone = param(req, "phone");
         User user = authService.register(username, password, realName, phone);
+        LogUtil.record(req, "auth", "注册");
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("id", user.getId());
         data.put("username", user.getUsername());
