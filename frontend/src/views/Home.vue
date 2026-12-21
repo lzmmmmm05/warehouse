@@ -9,9 +9,9 @@
       <h3>功能说明</h3>
       <ul class="wms-list">
         <li><strong>商品信息</strong>：维护商品编号、名称、规格、单位、单价、安全库存。</li>
-        <li><strong>入库单管理</strong>：新建入库单并审核，审核通过后计入库存。</li>
-        <li><strong>出库单管理</strong>：新建出库单并审核，审核前会校验库存是否足够。</li>
-        <li><strong>库存查询</strong>：库存数量按已审核的入库单和出库单实时汇总。</li>
+        <li><strong>入库单管理</strong>：新建入库单后立即生效，库存随之增加。</li>
+        <li><strong>出库单管理</strong>：新建出库单时会校验库存是否足够，足够则立即生效并扣减库存。</li>
+        <li><strong>库存查询</strong>：库存数量按全部入库单和出库单实时汇总。</li>
       </ul>
     </div>
 

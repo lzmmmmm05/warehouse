@@ -10,7 +10,7 @@ import org.apache.ibatis.session.SqlSession;
 import java.util.Collections;
 import java.util.List;
 
-/** 库存查看实现：直接查 Mapper 中按已审核单据汇总的 SQL */
+/** 库存查看实现：直接查 Mapper 中按全部出入库单据汇总的 SQL */
 public class InventoryServiceImpl implements InventoryService {
 
     private static final int MAX_PAGE_SIZE = 100;

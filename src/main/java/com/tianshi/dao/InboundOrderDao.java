@@ -4,7 +4,6 @@ import com.tianshi.entity.InboundOrder;
 import com.tianshi.entity.InboundOrderItem;
 import org.apache.ibatis.annotations.Param;
 
-import java.util.Date;
 import java.util.List;
 
 /** 入库单 + 明细 */
@@ -27,12 +26,9 @@ public interface InboundOrderDao {
 
     int insertItem(InboundOrderItem item);
 
-    int updateStatus(@Param("id") Long id,
-                     @Param("status") int status,
-                     @Param("auditBy") String auditBy,
-                     @Param("auditTime") Date auditTime);
-
     int deleteById(@Param("id") Long id);
+
+    //service里先删明细再删主单
 
     int deleteItemsByOrderId(@Param("orderId") Long orderId);
 }

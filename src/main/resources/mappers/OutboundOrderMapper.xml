@@ -59,12 +59,6 @@
         VALUES (#{orderId}, #{goodsId}, #{outQty}, #{unitPrice}, #{totalAmt}, #{remark})
     </insert>
 
-    <update id="updateStatus">
-        UPDATE outbound_order
-        SET status = #{status}, audit_by = #{auditBy}, audit_time = #{auditTime}
-        WHERE id = #{id}
-    </update>
-
     <delete id="deleteItemsByOrderId">
         DELETE FROM outbound_order_item WHERE order_id = #{orderId}
     </delete>

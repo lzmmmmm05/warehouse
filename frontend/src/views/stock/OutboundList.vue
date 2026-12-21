@@ -12,7 +12,7 @@
 
       <table class="wms-table">
         <thead>
-          <tr><th>单据号</th><th>客户</th><th>类型</th><th>总数量</th><th>总金额</th><th>状态</th><th>制单</th><th>操作</th></tr>
+          <tr><th>单据号</th><th>客户</th><th>类型</th><th>总数量</th><th>总金额</th><th>制单</th><th>操作</th></tr>
         </thead>
         <tbody>
           <tr v-for="row in list" :key="row.id">
@@ -21,15 +21,13 @@
             <td>{{ typeText(row.outType) }}</td>
             <td>{{ row.totalQty }}</td>
             <td>{{ row.totalAmt }}</td>
-            <td><span class="wms-tag" :class="statusClass(row.status)">{{ statusText(row.status) }}</span></td>
             <td>{{ row.createBy || '-' }}<br /><small class="wms-muted">{{ row.createTime || '' }}</small></td>
             <td class="wms-ops">
               <button class="wms-btn wms-btn-link" @click="openDetail(row)">明细</button>
-              <button v-if="row.status === 1" class="wms-btn wms-btn-link" @click="audit(row)">审核出库</button>
-              <button v-if="row.status !== 2" class="wms-btn wms-btn-link" @click="remove(row)">删除</button>
+              <button class="wms-btn wms-btn-link" @click="remove(row)">删除</button>
             </td>
           </tr>
-          <tr v-if="list.length === 0"><td colspan="8" class="wms-empty">暂无出库单</td></tr>
+          <tr v-if="list.length === 0"><td colspan="7" class="wms-empty">暂无出库单</td></tr>
         </tbody>
       </table>
 
@@ -69,7 +67,7 @@
     </WmsDialog>
 
     <WmsDialog v-model="detailVisible" title="出库单明细" width="620px">
-      <p class="wms-muted">{{ detail.orderNo }} ／ 状态：{{ statusText(detail.status) }}</p>
+      <p class="wms-muted">{{ detail.orderNo }}</p>
       <table class="wms-table">
         <thead><tr><th>商品</th><th>数量</th><th>单价</th><th>小计</th></tr></thead>
         <tbody>
@@ -94,7 +92,7 @@ import { computed, onMounted, reactive, ref } from 'vue'
 import outboundApi from '@/api/outbound'
 import goodsApi from '@/api/goods'
 import { toast } from '@/utils/toast'
-import { ORDER_STATUS_TEXT, OUTBOUND_TYPE_OPTIONS } from '@/utils/const'
+import { OUTBOUND_TYPE_OPTIONS } from '@/utils/const'
 import WmsPager from '@/components/WmsPager.vue'
 import WmsDialog from '@/components/WmsDialog.vue'
 import useCrud from '@/composables/useCrud'
@@ -107,7 +105,7 @@ const goods = ref([])
 const saving = ref(false)
 const formVisible = ref(false)
 const detailVisible = ref(false)
-const detail = reactive({ orderNo: '', status: 0, items: [] })
+const detail = reactive({ orderNo: '', items: [] })
 
 const form = reactive({
   customerName: '', outType: '1', remark: '',
@@ -127,12 +125,6 @@ onMounted(async () => {
 function typeText(v) {
   const t = outTypes.find((x) => x.itemValue === v)
   return t ? t.itemText : v || '-'
-}
-function statusText(s) {
-  return ORDER_STATUS_TEXT[s] || s
-}
-function statusClass(s) {
-  return s === 2 ? 'wms-tag-ok' : s === 3 ? 'wms-tag-off' : ''
 }
 
 function openAdd() {
@@ -158,7 +150,7 @@ async function save() {
       remark: form.remark,
       items: valid
     })
-    toast('出库单已创建（待审核）', 'success')
+    toast('出库单已创建，库存已扣减', 'success')
     formVisible.value = false
     load()
   } catch (e) {
@@ -169,21 +161,10 @@ async function save() {
 }
 
 async function openDetail(row) {
-  Object.assign(detail, { orderNo: row.orderNo, status: row.status, items: [] })
+  Object.assign(detail, { orderNo: row.orderNo, items: [] })
   detailVisible.value = true
   try {
     Object.assign(detail, await outboundApi.get(row.id))
-  } catch (e) {
-    // ignore
-  }
-}
-
-async function audit(row) {
-  if (!confirm(`确认审核出库单 ${row.orderNo}？审核后库存会减少，库存不足会失败。`)) return
-  try {
-    await outboundApi.audit(row.id)
-    toast('审核成功，库存已扣减', 'success')
-    load()
   } catch (e) {
     // ignore
   }

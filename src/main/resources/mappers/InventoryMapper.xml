@@ -3,7 +3,7 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.tianshi.dao.InventoryDao">
 
-    <!-- 库存 = 已审核(status=2)入库明细合计 - 已审核(status=2)出库明细合计 -->
+    <!-- 库存 = 全部入库明细合计 - 全部出库明细合计（单据创建即生效，不再按审核状态过滤） -->
     <sql id="stockSelect">
         SELECT g.id AS goods_id, g.goods_no, g.goods_name, g.spec, g.unit, g.safety_qty,
                COALESCE(inb.qty, 0) - COALESCE(outb.qty, 0) AS stock_qty
@@ -11,13 +11,13 @@
         LEFT JOIN (
             SELECT i.goods_id, SUM(i.in_qty) AS qty
             FROM inbound_order_item i
-            JOIN inbound_order o ON o.id = i.order_id AND o.status = 2
+            JOIN inbound_order o ON o.id = i.order_id
             GROUP BY i.goods_id
         ) inb ON inb.goods_id = g.id
         LEFT JOIN (
             SELECT i.goods_id, SUM(i.out_qty) AS qty
             FROM outbound_order_item i
-            JOIN outbound_order o ON o.id = i.order_id AND o.status = 2
+            JOIN outbound_order o ON o.id = i.order_id
             GROUP BY i.goods_id
         ) outb ON outb.goods_id = g.id
     </sql>
@@ -47,13 +47,13 @@
         SELECT
             COALESCE((
                 SELECT SUM(i.in_qty) FROM inbound_order_item i
-                JOIN inbound_order o ON o.id = i.order_id AND o.status = 2
+                JOIN inbound_order o ON o.id = i.order_id
                 WHERE i.goods_id = #{goodsId}
             ), 0)
             -
             COALESCE((
                 SELECT SUM(i.out_qty) FROM outbound_order_item i
-                JOIN outbound_order o ON o.id = i.order_id AND o.status = 2
+                JOIN outbound_order o ON o.id = i.order_id
                 WHERE i.goods_id = #{goodsId}
             ), 0)
     </select>

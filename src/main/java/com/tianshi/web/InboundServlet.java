@@ -20,7 +20,7 @@ import java.util.Map;
 
 /**
  * 入库单模块：GET /api/inbound/list | get?id=
- *             POST /api/inbound/add | delete | audit
+ *             POST /api/inbound/add | delete
  */
 @WebServlet("/api/inbound/*")
 public class InboundServlet extends BaseServlet {
@@ -40,10 +40,6 @@ public class InboundServlet extends BaseServlet {
                 inboundService.delete(requiredId(req));
                 LogUtil.record(req, "inbound", "删除");
                 return Result.ok("删除成功", null);
-            case "audit":
-                inboundService.audit(requiredId(req), currentUsername(req));
-                LogUtil.record(req, "inbound", "审核");
-                return Result.ok("审核成功", null);
             default:
                 throw new BizException(Code.NOT_FOUND, "接口不存在：/api/inbound/" + action);
         }
@@ -64,7 +60,7 @@ public class InboundServlet extends BaseServlet {
         order.setItems(items);
         Long id = inboundService.add(order, currentUsername(req));
         LogUtil.record(req, "inbound", "新增");
-        return Result.ok("入库单已创建（待审核）", id);
+        return Result.ok("入库单已创建，库存已更新", id);
     }
 
     private String currentUsername(HttpServletRequest req) {

@@ -4,7 +4,6 @@ import com.tianshi.entity.OutboundOrder;
 import com.tianshi.entity.OutboundOrderItem;
 import org.apache.ibatis.annotations.Param;
 
-import java.util.Date;
 import java.util.List;
 
 /** 出库单 + 明细 */
@@ -26,11 +25,6 @@ public interface OutboundOrderDao {
     int insert(OutboundOrder order);
 
     int insertItem(OutboundOrderItem item);
-
-    int updateStatus(@Param("id") Long id,
-                     @Param("status") int status,
-                     @Param("auditBy") String auditBy,
-                     @Param("auditTime") Date auditTime);
 
     int deleteById(@Param("id") Long id);
 

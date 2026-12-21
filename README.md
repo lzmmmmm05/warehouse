@@ -3,7 +3,7 @@
 JavaEE 课程项目：**Vue 3（前端） + Servlet 4.0 / 原生 MyBatis（后端） + MySQL**。
 
 只保留核心功能：**登录注册、个人中心、商品信息、入库单、出库单、库存查询**。
-商品分类、供应商、角色权限管理、菜单、字典、日志页面、库存台账、库存流水均已删除；库存改为按已审核的出入库单据实时汇总。
+商品分类、供应商、角色权限管理、菜单、字典、日志页面、库存台账、库存流水均已删除；出入库单据已取消审核流程，新增即生效，库存按全部出入库单据实时汇总。
 
 ## 一、技术栈
 
@@ -57,8 +57,8 @@ warehouse/
 | `outbound_order` / `outbound_order_item` | 出库单主表 + 明细 |
 | `oper_log` | 操作日志（内部记录，无管理页面） |
 
-- 单据状态：`1 待审核`、`2 已完成`、`3 已作废`；新建后是待审核，只有待审核单据可以审核。
-- **库存不建表**：某商品库存 = 已审核（status=2）入库明细数量合计 − 已审核出库明细数量合计。入库审核后库存自动增加；出库审核时库存不足会报错。
+- 单据的 `status`、`audit_by`、`audit_time` 字段仍保留在表结构中，但已取消审核流程：新增单据直接生效（`status=2`）。
+- **库存不建表**：某商品库存 = 全部入库明细数量合计 − 全部出库明细数量合计。新增入库单后库存立即增加；新增出库单时校验库存，不足会报错；删除单据后库存实时回算。
 - 单据号：入库 `RK + yyyyMMdd + 4 位流水`，出库 `CK + yyyyMMdd + 4 位流水`。
 
 ## 四、接口清单
@@ -68,8 +68,8 @@ warehouse/
 | 认证 | `POST /api/auth/login`、`POST /api/auth/register`、`POST /api/auth/logout` |
 | 个人中心 | `GET /api/profile/info`、`POST /api/profile/update`、`POST /api/profile/password` |
 | 商品 | `GET /api/goods/list`、`GET /api/goods/get?id=`、`POST /api/goods/add`、`update`、`delete`、`upload` |
-| 入库单 | `GET /api/inbound/list`、`GET /api/inbound/get?id=`、`POST /api/inbound/add`、`delete`、`audit` |
-| 出库单 | `GET /api/outbound/list`、`GET /api/outbound/get?id=`、`POST /api/outbound/add`、`delete`、`audit` |
+| 入库单 | `GET /api/inbound/list`、`GET /api/inbound/get?id=`、`POST /api/inbound/add`、`delete` |
+| 出库单 | `GET /api/outbound/list`、`GET /api/outbound/get?id=`、`POST /api/outbound/add`、`delete` |
 | 库存查询 | `GET /api/inventory/list` |
 
 除 `/api/auth/**` 外，其余接口都需要登录（`LoginFilter` 校验 session，未登录返回 `code:401`）；不再做细粒度权限码校验，登录后即可使用全部功能。
@@ -100,5 +100,5 @@ warehouse/
 
 ## 六、Git 约定
 
-- 提交前先 `Pull`；提交信息格式：`模块: 做了什么`，例如 `入库单: 新增审核接口`。
+- 提交前先 `Pull`；提交信息格式：`模块: 做了什么`，例如 `入库单: 新增删除接口`。
 - 不要提交 `db.properties`、`.idea/`、`target/`、`node_modules/`、`dist/`（`.gitignore` 已忽略）。

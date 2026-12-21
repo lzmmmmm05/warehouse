@@ -19,7 +19,7 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 
-/** 入库单：分页、明细、新增、删除、审核 */
+/** 入库单：分页、明细、新增（创建即生效）、删除 */
 public class InboundServiceImpl implements InboundService {
 
     private static final int MAX_PAGE_SIZE = 100;
@@ -98,7 +98,7 @@ public class InboundServiceImpl implements InboundService {
             order.setInType(isBlank(order.getInType()) ? "1" : order.getInType());
             order.setTotalQty(finalQty);
             order.setTotalAmt(finalAmt);
-            order.setStatus(1);
+            order.setStatus(2);   // 无审核流程：创建即生效（status 字段保留兼容）
             order.setCreateBy(username);
             order.setCreateTime(now);
             orderDao.insert(order);
@@ -118,27 +118,8 @@ public class InboundServiceImpl implements InboundService {
             if (order == null) {
                 throw new BizException(Code.NOT_FOUND, "入库单不存在");
             }
-            if (order.getStatus() != null && order.getStatus() == 2) {
-                throw new BizException(Code.ORDER_STATUS_ILLEGAL, "已完成的入库单不能删除");
-            }
             orderDao.deleteItemsByOrderId(id);
             orderDao.deleteById(id);
-            return true;
-        });
-    }
-
-    @Override
-    public void audit(Long id, String username) {
-        TransactionUtil.execute(session -> {
-            InboundOrderDao orderDao = session.getMapper(InboundOrderDao.class);
-            InboundOrder order = orderDao.selectById(id);
-            if (order == null) {
-                throw new BizException(Code.NOT_FOUND, "入库单不存在");
-            }
-            if (order.getStatus() == null || order.getStatus() != 1) {
-                throw new BizException(Code.ORDER_STATUS_ILLEGAL, "只有待审核的入库单可以审核");
-            }
-            orderDao.updateStatus(id, 2, username, new Date());
             return true;
         });
     }

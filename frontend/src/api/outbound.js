@@ -4,8 +4,7 @@ const outboundApi = {
   list: (params) => request.get('/outbound/list', { params }),
   get: (id) => request.get('/outbound/get', { params: { id } }),
   add: (data) => request.post('/outbound/add', data),
-  remove: (id) => request.post('/outbound/delete', { id }),
-  audit: (id) => request.post('/outbound/audit', { id })
+  remove: (id) => request.post('/outbound/delete', { id })
 }
 
 export default outboundApi

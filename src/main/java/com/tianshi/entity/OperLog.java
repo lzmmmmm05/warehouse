@@ -12,7 +12,7 @@ public class OperLog {
     private String username;
     /** auth / user / role / goods / inbound ... */
     private String module;
-    /** 登录 / 新增 / 修改 / 删除 / 审核 */
+    /** 登录 / 注册 / 新增 / 修改 / 删除 */
     private String operation;
     private String ip;
     private Date createTime;

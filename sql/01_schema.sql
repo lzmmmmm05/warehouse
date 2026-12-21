@@ -4,7 +4,7 @@
 --
 --  只保留 7 张表：user / goods / inbound_order / inbound_order_item /
 --                outbound_order / outbound_order_item / oper_log
---  库存不再单独建表：库存数量 = 已审核入库明细合计 - 已审核出库明细合计
+--  库存不再单独建表：库存数量 = 全部入库明细合计 - 全部出库明细合计（单据新增即生效）
 --
 --  兼容 MySQL 5.7 / 8.x：字符集统一 utf8mb4 + utf8mb4_general_ci
 --  时间字段全部 DATETIME，由 Java 写入

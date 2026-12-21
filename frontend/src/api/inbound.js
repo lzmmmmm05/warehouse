@@ -4,8 +4,7 @@ const inboundApi = {
   list: (params) => request.get('/inbound/list', { params }),
   get: (id) => request.get('/inbound/get', { params: { id } }),
   add: (data) => request.post('/inbound/add', data),
-  remove: (id) => request.post('/inbound/delete', { id }),
-  audit: (id) => request.post('/inbound/audit', { id })
+  remove: (id) => request.post('/inbound/delete', { id })
 }
 
 export default inboundApi

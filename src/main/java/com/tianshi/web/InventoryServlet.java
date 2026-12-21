@@ -12,7 +12,7 @@ import javax.servlet.http.HttpServletRequest;
 
 /**
  * 库存查看：GET /api/inventory/list?pageNum=&pageSize=&keyword=
- * 库存数量按已审核的入库单/出库单实时汇总。
+ * 库存数量按全部入库单/出库单实时汇总。
  */
 @WebServlet("/api/inventory/*")
 public class InventoryServlet extends BaseServlet {

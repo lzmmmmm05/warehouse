@@ -6,6 +6,7 @@ import com.tianshi.common.PageResult;
 import com.tianshi.dao.GoodsDao;
 import com.tianshi.dao.InventoryDao;
 import com.tianshi.dao.OutboundOrderDao;
+import com.tianshi.entity.Goods;
 import com.tianshi.entity.OutboundOrder;
 import com.tianshi.entity.OutboundOrderItem;
 import com.tianshi.service.OutboundService;
@@ -22,7 +23,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** 出库单：分页、明细、新增、删除、审核（库存不足不能出库） */
+/** 出库单：分页、明细、新增（即时校验库存并生效）、删除 */
 public class OutboundServiceImpl implements OutboundService {
 
     private static final int MAX_PAGE_SIZE = 100;
@@ -89,9 +90,29 @@ public class OutboundServiceImpl implements OutboundService {
 
         return TransactionUtil.execute(session -> {
             GoodsDao goodsDao = session.getMapper(GoodsDao.class);
+            // 同一商品可能分多行，先合并需求数量
+            Map<Long, BigDecimal> need = new LinkedHashMap<>();
+            Map<Long, String> names = new LinkedHashMap<>();
             for (OutboundOrderItem it : items) {
-                if (goodsDao.selectById(it.getGoodsId()) == null) {
+                Goods goods = goodsDao.selectById(it.getGoodsId());
+                if (goods == null) {
                     throw new BizException(Code.BAD_REQUEST, "商品不存在：id=" + it.getGoodsId());
+                }
+                need.merge(it.getGoodsId(), it.getOutQty(), BigDecimal::add);
+                names.putIfAbsent(it.getGoodsId(), goods.getGoodsName());
+            }
+            // 创建出库单即生效，所以创建前校验库存是否足够
+            InventoryDao inventoryDao = session.getMapper(InventoryDao.class);
+            for (Map.Entry<Long, BigDecimal> e : need.entrySet()) {
+                BigDecimal stock = inventoryDao.selectStockQty(e.getKey());
+                if (stock == null) {
+                    stock = BigDecimal.ZERO;
+                }
+                if (stock.compareTo(e.getValue()) < 0) {
+                    throw new BizException(Code.STOCK_NOT_ENOUGH,
+                            "库存不足：" + names.get(e.getKey())
+                                    + " 当前库存 " + stock.toPlainString()
+                                    + "，需要 " + e.getValue().toPlainString());
                 }
             }
             OutboundOrderDao orderDao = session.getMapper(OutboundOrderDao.class);
@@ -101,7 +122,7 @@ public class OutboundServiceImpl implements OutboundService {
             order.setOutType(isBlank(order.getOutType()) ? "1" : order.getOutType());
             order.setTotalQty(finalQty);
             order.setTotalAmt(finalAmt);
-            order.setStatus(1);
+            order.setStatus(2);   // 无审核流程：创建即生效（status 字段保留兼容）
             order.setCreateBy(username);
             order.setCreateTime(now);
             orderDao.insert(order);
@@ -121,53 +142,8 @@ public class OutboundServiceImpl implements OutboundService {
             if (order == null) {
                 throw new BizException(Code.NOT_FOUND, "出库单不存在");
             }
-            if (order.getStatus() != null && order.getStatus() == 2) {
-                throw new BizException(Code.ORDER_STATUS_ILLEGAL, "已完成的出库单不能删除");
-            }
             orderDao.deleteItemsByOrderId(id);
             orderDao.deleteById(id);
-            return true;
-        });
-    }
-
-    @Override
-    public void audit(Long id, String username) {
-        TransactionUtil.execute(session -> {
-            OutboundOrderDao orderDao = session.getMapper(OutboundOrderDao.class);
-            OutboundOrder order = orderDao.selectById(id);
-            if (order == null) {
-                throw new BizException(Code.NOT_FOUND, "出库单不存在");
-            }
-            if (order.getStatus() == null || order.getStatus() != 1) {
-                throw new BizException(Code.ORDER_STATUS_ILLEGAL, "只有待审核的出库单可以审核");
-            }
-            List<OutboundOrderItem> items = orderDao.selectItemsByOrderId(id);
-            if (items == null || items.isEmpty()) {
-                throw new BizException(Code.BAD_REQUEST, "出库单没有明细，不能审核");
-            }
-            // 同一商品可能分多行，先合计需要的数量
-            Map<Long, BigDecimal> need = new LinkedHashMap<>();
-            Map<Long, String> names = new LinkedHashMap<>();
-            for (OutboundOrderItem it : items) {
-                BigDecimal qty = it.getOutQty() == null ? BigDecimal.ZERO : it.getOutQty();
-                need.merge(it.getGoodsId(), qty, BigDecimal::add);
-                names.putIfAbsent(it.getGoodsId(),
-                        it.getGoodsName() != null ? it.getGoodsName() : "商品" + it.getGoodsId());
-            }
-            InventoryDao inventoryDao = session.getMapper(InventoryDao.class);
-            for (Map.Entry<Long, BigDecimal> e : need.entrySet()) {
-                BigDecimal stock = inventoryDao.selectStockQty(e.getKey());
-                if (stock == null) {
-                    stock = BigDecimal.ZERO;
-                }
-                if (stock.compareTo(e.getValue()) < 0) {
-                    throw new BizException(Code.STOCK_NOT_ENOUGH,
-                            "库存不足：" + names.get(e.getKey())
-                                    + " 当前库存 " + stock.toPlainString()
-                                    + "，需要 " + e.getValue().toPlainString());
-                }
-            }
-            orderDao.updateStatus(id, 2, username, new Date());
             return true;
         });
     }

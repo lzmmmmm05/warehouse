@@ -21,7 +21,7 @@ mysql -uroot -p --default-character-set=utf8mb4 < sql/03_demo_data.sql
 ## 注意
 
 - `01_schema.sql` 开头有 `DROP DATABASE IF EXISTS warehouse;`，**重跑会清空整个库**。
-- 没有库存表、没有库存流水表：库存查看 = 已审核入库明细合计 − 已审核出库明细合计。
+- 没有库存表、没有库存流水表：库存查看 = 入库明细合计 − 出库明细合计（单据创建即生效，不再有审核流程）。
 - 导入后自检：
 
 ```sql

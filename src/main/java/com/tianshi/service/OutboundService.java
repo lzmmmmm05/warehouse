@@ -14,7 +14,4 @@ public interface OutboundService {
     Long add(OutboundOrder order, String username);
 
     void delete(Long id);
-
-    /** 审核：校验库存后 待审核 → 已完成 */
-    void audit(Long id, String username);
 }

@@ -5,7 +5,7 @@ import org.apache.ibatis.session.SqlSession;
 /**
  * 事务模板：把多个 DAO 操作放进同一个 SqlSession，统一 commit / rollback。
  * <p>
- * 组员的跨表业务（入库审核：单据状态 + 明细 + 库存 + 流水）必须用它：
+ * 跨表业务（例如：新增单据的主表 + 多条明细）必须用它：
  * <pre>
  * Boolean ok = TransactionUtil.execute(session -&gt; {
  *     InboundOrderDao orderDao = session.getMapper(InboundOrderDao.class);

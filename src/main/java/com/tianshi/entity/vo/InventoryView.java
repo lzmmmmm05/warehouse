@@ -5,7 +5,7 @@ import lombok.Data;
 import java.io.Serializable;
 import java.math.BigDecimal;
 
-/** 库存查看视图：商品 + 实时库存（已审核入库 - 已审核出库） */
+/** 库存查看视图：商品 + 实时库存（入库合计 - 出库合计） */
 @Data
 public class InventoryView implements Serializable {
 
