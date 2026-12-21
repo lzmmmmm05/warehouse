@@ -149,7 +149,7 @@ warehouse/
 - 后端：`Result` `Code` `BizException` `PageResult` `SessionUtil` `BaseServlet` `MybatisUtil` `PasswordUtil` `JsonUtil` `OrderNoUtil` `LogUtil` `TransactionUtil` `UploadUtil` + 三个过滤器（编码/登录/权限）
 - 前端：`src/api/request.js`（拦截器 + 401 跳登录）、12 个模块 api 文件、`WmsDialog` `WmsPager`、`useCrud`、路由守卫、动态侧边栏、12 个页面骨架
 - 数据库：`sql/01_schema.sql`（17 张表）、`02_init_data.sql`（4 角色 / 4 账号 / 60 条菜单权限 / 6 类字典）、`03_demo_data.sql`
-- 接口（后端已实现）：`/api/auth/login|register|logout`、`/api/user/current|list`、`/api/dict/items`
+- 接口（后端已实现）：`/api/auth/login|register|logout`、`/api/user/*`（current/list/get/add/update/delete/resetPwd/role/status）、`/api/role/*`（list/all/add/update/delete/auth）、`/api/menu/*`（list/add/update/delete）、`/api/dict/*`（items/types/addType/add/update/delete）、`/api/log/*`（list/delete），完整清单见 `docs/组员接入指南.md` §1
 
 开发时注意两点坑：
 

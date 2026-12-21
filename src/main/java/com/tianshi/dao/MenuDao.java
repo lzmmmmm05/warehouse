@@ -15,4 +15,16 @@ public interface MenuDao {
     List<Menu> selectMenusByUserId(@Param("userId") Long userId);
 
     List<Menu> selectAll();
+
+    Menu selectById(@Param("id") Long id);
+
+    int insert(Menu menu);
+
+    int updateById(Menu menu);
+
+    int deleteById(@Param("id") Long id);
+
+    int countChildren(@Param("parentId") Long parentId);
+
+    int deleteRoleMenuByMenuId(@Param("menuId") Long menuId);
 }

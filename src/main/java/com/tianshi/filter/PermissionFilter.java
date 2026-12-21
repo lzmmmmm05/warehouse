@@ -37,9 +37,12 @@ public class PermissionFilter implements Filter {
     static {
         ACTION_PERM.put("list", "list");
         ACTION_PERM.put("get", "list");
+        ACTION_PERM.put("all", "list");
+        ACTION_PERM.put("types", "list");
         ACTION_PERM.put("tree", "list");
         ACTION_PERM.put("detail", "detail");
         ACTION_PERM.put("add", "add");
+        ACTION_PERM.put("addType", "add");
         ACTION_PERM.put("update", "edit");
         ACTION_PERM.put("status", "edit");
         ACTION_PERM.put("delete", "delete");

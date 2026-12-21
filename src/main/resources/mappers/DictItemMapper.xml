@@ -10,4 +10,27 @@
         ORDER BY sort
     </select>
 
+    <select id="selectById" resultType="com.tianshi.entity.DictItem">
+        SELECT id, dict_code, item_text, item_value, sort, status
+        FROM dict_item WHERE id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO dict_item (dict_code, item_text, item_value, sort, status)
+        VALUES (#{dictCode}, #{itemText}, #{itemValue}, #{sort}, #{status})
+    </insert>
+
+    <update id="updateById">
+        UPDATE dict_item
+        SET item_text = #{itemText},
+            item_value = #{itemValue},
+            sort = #{sort},
+            status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM dict_item WHERE id = #{id}
+    </delete>
+
 </mapper>

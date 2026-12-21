@@ -19,6 +19,77 @@
         SELECT id, role_name, role_code, remark, create_time FROM `role` WHERE role_code = #{roleCode}
     </select>
 
+    <select id="selectById" resultType="com.tianshi.entity.Role">
+        SELECT id, role_name, role_code, remark, create_time FROM `role` WHERE id = #{id}
+    </select>
+
+    <select id="selectPage" resultType="com.tianshi.entity.Role">
+        SELECT id, role_name, role_code, remark, create_time FROM `role`
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (role_name LIKE CONCAT('%', #{keyword}, '%')
+                     OR role_code LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY id
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countByKeyword" resultType="long">
+        SELECT COUNT(*) FROM `role`
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (role_name LIKE CONCAT('%', #{keyword}, '%')
+                     OR role_code LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+    </select>
+
+    <select id="countByCode" resultType="int">
+        SELECT COUNT(*) FROM `role`
+        WHERE role_code = #{roleCode}
+        <if test="id != null">AND id != #{id}</if>
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO `role` (role_name, role_code, remark, create_time)
+        VALUES (#{roleName}, #{roleCode}, #{remark}, #{createTime})
+    </insert>
+
+    <update id="updateById">
+        UPDATE `role`
+        SET role_name = COALESCE(#{roleName}, role_name),
+            remark = COALESCE(#{remark}, remark)
+        WHERE id = #{id}
+    </update>
+
+    <update id="touchCreateTime">
+        UPDATE `role` SET create_time = #{createTime} WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `role` WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteUserRoleByRoleId">
+        DELETE FROM user_role WHERE role_id = #{roleId}
+    </delete>
+
+    <select id="selectMenuIdsByRoleId" resultType="java.lang.Long">
+        SELECT menu_id FROM role_menu WHERE role_id = #{roleId}
+    </select>
+
+    <delete id="deleteRoleMenu">
+        DELETE FROM role_menu WHERE role_id = #{roleId}
+    </delete>
+
+    <insert id="insertRoleMenu">
+        INSERT INTO role_menu (role_id, menu_id) VALUES
+        <foreach collection="menuIds" item="mid" separator=",">
+            (#{roleId}, #{mid})
+        </foreach>
+    </insert>
+
     <insert id="insertUserRole">
         INSERT INTO user_role (user_id, role_id) VALUES (#{userId}, #{roleId})
     </insert>

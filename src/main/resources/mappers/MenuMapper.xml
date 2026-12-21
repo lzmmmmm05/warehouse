@@ -31,4 +31,39 @@
         ORDER BY parent_id, sort
     </select>
 
+    <select id="selectById" resultType="com.tianshi.entity.Menu">
+        SELECT id, parent_id, menu_name, menu_type, path, perms, icon, sort, visible
+        FROM `menu` WHERE id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO `menu` (parent_id, menu_name, menu_type, path, perms, icon, sort, visible)
+        VALUES (#{parentId}, #{menuName}, #{menuType}, #{path}, #{perms}, #{icon}, #{sort}, #{visible})
+    </insert>
+
+    <update id="updateById">
+        UPDATE `menu`
+        SET parent_id = #{parentId},
+            menu_name = #{menuName},
+            menu_type = #{menuType},
+            path = #{path},
+            perms = #{perms},
+            icon = #{icon},
+            sort = #{sort},
+            visible = #{visible}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `menu` WHERE id = #{id}
+    </delete>
+
+    <select id="countChildren" resultType="int">
+        SELECT COUNT(*) FROM `menu` WHERE parent_id = #{parentId}
+    </select>
+
+    <delete id="deleteRoleMenuByMenuId">
+        DELETE FROM role_menu WHERE menu_id = #{menuId}
+    </delete>
+
 </mapper>

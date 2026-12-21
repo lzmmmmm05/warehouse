@@ -134,6 +134,33 @@ public abstract class BaseServlet extends BaseHttpServlet {
         return id;
     }
 
+    /**
+     * 读取 Long 数组参数，兼容三种写法：
+     * roleIds=1,2,3 ／ roleIds=[1,2,3] ／ JSON 体 "roleIds": [1,2,3]（JsonUtil 按原文返回）
+     */
+    protected java.util.List<Long> idList(HttpServletRequest req, String name) {
+        String raw = param(req, name);
+        java.util.List<Long> ids = new java.util.ArrayList<>();
+        if (raw == null) {
+            return ids;
+        }
+        raw = raw.trim().replaceAll("[\\[\\]\"\\s]", "");
+        if (raw.isEmpty()) {
+            return ids;
+        }
+        for (String s : raw.split(",")) {
+            if (s.isEmpty()) {
+                continue;
+            }
+            try {
+                ids.add(Long.parseLong(s));
+            } catch (NumberFormatException e) {
+                throw new BizException(Code.BAD_REQUEST, name + " 含非法 id：" + s);
+            }
+        }
+        return ids;
+    }
+
     @SuppressWarnings("unchecked")
     private Map<String, Object> jsonBody(HttpServletRequest req) {
         Object cached = req.getAttribute("__jsonBody");

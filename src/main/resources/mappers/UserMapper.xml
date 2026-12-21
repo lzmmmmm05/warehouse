@@ -19,6 +19,11 @@
         SELECT COUNT(*) FROM `user` WHERE username = #{username} AND deleted = 0
     </select>
 
+    <select id="countByUsernameExceptId" resultType="int">
+        SELECT COUNT(*) FROM `user`
+        WHERE username = #{username} AND deleted = 0 AND id != #{id}
+    </select>
+
     <insert id="insert" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO `user` (username, password, salt, real_name, phone, status, deleted, create_time, update_time)
         VALUES (#{username}, #{password}, #{salt}, #{realName}, #{phone},
@@ -28,14 +33,27 @@
     <update id="updateById">
         UPDATE `user`
         <set>
-            <if test="password != null">password = #{password},</if>
-            <if test="salt != null">salt = #{salt},</if>
             <if test="realName != null">real_name = #{realName},</if>
             <if test="phone != null">phone = #{phone},</if>
             <if test="status != null">status = #{status},</if>
             update_time = #{updateTime}
         </set>
-        WHERE id = #{id}
+        WHERE id = #{id} AND deleted = 0
+    </update>
+
+    <update id="deleteById">
+        UPDATE `user` SET deleted = 1, update_time = #{updateTime}
+        WHERE id = #{id} AND deleted = 0
+    </update>
+
+    <update id="updatePassword">
+        UPDATE `user` SET password = #{password}, salt = #{salt}, update_time = #{updateTime}
+        WHERE id = #{id} AND deleted = 0
+    </update>
+
+    <update id="updateStatus">
+        UPDATE `user` SET status = #{status}, update_time = #{updateTime}
+        WHERE id = #{id} AND deleted = 0
     </update>
 
     <select id="selectPage" resultType="com.tianshi.entity.User">

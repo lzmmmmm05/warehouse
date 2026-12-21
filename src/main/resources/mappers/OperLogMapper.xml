@@ -8,4 +8,33 @@
         VALUES (#{username}, #{module}, #{operation}, #{ip}, #{createTime})
     </insert>
 
+    <select id="selectPage" resultType="com.tianshi.entity.OperLog">
+        SELECT id, username, module, operation, ip, create_time
+        FROM oper_log
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (username LIKE CONCAT('%', #{keyword}, '%')
+                     OR module LIKE CONCAT('%', #{keyword}, '%')
+                     OR operation LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY id DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countByKeyword" resultType="long">
+        SELECT COUNT(*) FROM oper_log
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (username LIKE CONCAT('%', #{keyword}, '%')
+                     OR module LIKE CONCAT('%', #{keyword}, '%')
+                     OR operation LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+    </select>
+
+    <delete id="deleteById">
+        DELETE FROM oper_log WHERE id = #{id}
+    </delete>
+
 </mapper>
