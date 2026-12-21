@@ -1,0 +1,263 @@
+/* ============================================================
+   warehouse WMS 全局样式（自写，不引 UI 框架）
+   ============================================================ */
+* { box-sizing: border-box; }
+
+:root {
+  --wms-primary: #2563eb;
+  --wms-primary-dark: #1d4ed8;
+  --wms-bg: #f3f5f9;
+  --wms-card: #fff;
+  --wms-border: #e3e8ef;
+  --wms-text: #1f2937;
+  --wms-muted: #6b7280;
+  --wms-ok: #16a34a;
+  --wms-danger: #dc2626;
+  --wms-sidebar: #111827;
+  --wms-sidebar-text: #c7d2e0;
+}
+
+html, body, #app { height: 100%; margin: 0; }
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+  color: var(--wms-text);
+  background: var(--wms-bg);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+a { color: var(--wms-primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+
+/* ---------------- 布局 ---------------- */
+.wms-layout { display: flex; height: 100vh; overflow: hidden; }
+
+.wms-sidebar {
+  width: 210px;
+  flex: 0 0 210px;
+  background: var(--wms-sidebar);
+  color: var(--wms-sidebar-text);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.wms-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.wms-brand-mark {
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  border-radius: 9px;
+  background: var(--wms-primary);
+  color: #fff; font-weight: 700; font-size: 18px;
+}
+.wms-brand strong { display: block; color: #fff; font-size: 15px; }
+.wms-brand small { color: #8b97a8; font-size: 11px; }
+
+.wms-nav { padding: 10px 8px 24px; }
+.wms-nav-group { margin-top: 14px; }
+.wms-nav-group-title {
+  padding: 4px 10px;
+  font-size: 12px;
+  letter-spacing: .5px;
+  color: #7c8798;
+}
+.wms-nav-item {
+  display: block;
+  padding: 8px 12px;
+  margin: 2px 0;
+  border-radius: 7px;
+  color: var(--wms-sidebar-text);
+  font-size: 14px;
+}
+.wms-nav-item:hover { background: rgba(255, 255, 255, .07); text-decoration: none; color: #fff; }
+.wms-nav-item.active { background: var(--wms-primary); color: #fff; }
+
+.wms-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+.wms-topbar {
+  height: 56px;
+  flex: 0 0 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  background: var(--wms-card);
+  border-bottom: 1px solid var(--wms-border);
+}
+.wms-topbar-title { font-size: 15px; font-weight: 600; }
+.wms-topbar-user { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.wms-user-name { font-weight: 600; }
+.wms-user-roles { color: var(--wms-muted); }
+
+.wms-content { flex: 1; overflow-y: auto; padding: 18px; }
+.wms-page { display: flex; flex-direction: column; gap: 16px; max-width: 1200px; }
+
+/* ---------------- 卡片 / 表格 ---------------- */
+.wms-card {
+  background: var(--wms-card);
+  border: 1px solid var(--wms-border);
+  border-radius: 10px;
+  padding: 18px;
+}
+.wms-card h2 { margin: 0 0 4px; font-size: 17px; }
+.wms-card h3 { margin: 0 0 10px; font-size: 15px; }
+.wms-muted { color: var(--wms-muted); margin: 4px 0 0; }
+.wms-hint {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.wms-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+.wms-table th, .wms-table td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--wms-border);
+  vertical-align: middle;
+}
+.wms-table thead th { background: #f8fafc; color: #475569; font-weight: 600; white-space: nowrap; }
+.wms-table tbody tr:hover { background: #fafcff; }
+.wms-empty { text-align: center; color: var(--wms-muted); padding: 26px 0; }
+
+/* ---------------- 工具栏 / 表单控件 ---------------- */
+.wms-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.wms-toolbar-actions { display: flex; align-items: center; gap: 8px; }
+
+.wms-input, .wms-select {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--wms-border);
+  border-radius: 7px;
+  font-size: 13px;
+  color: var(--wms-text);
+  background: #fff;
+  outline: none;
+}
+.wms-input:focus, .wms-select:focus { border-color: var(--wms-primary); }
+.wms-input { min-width: 200px; }
+
+.wms-btn {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  cursor: pointer;
+  background: #eef2f7;
+  color: var(--wms-text);
+  transition: .15s;
+}
+.wms-btn:disabled { opacity: .55; cursor: not-allowed; }
+.wms-btn-primary { background: var(--wms-primary); color: #fff; }
+.wms-btn-primary:hover:not(:disabled) { background: var(--wms-primary-dark); }
+.wms-btn-plain { background: #fff; border-color: var(--wms-border); }
+.wms-btn-plain:hover:not(:disabled) { border-color: var(--wms-primary); color: var(--wms-primary); }
+.wms-btn-link { background: transparent; color: var(--wms-primary); padding: 0 6px; height: 24px; }
+.wms-btn-block { width: 100%; height: 38px; font-size: 15px; }
+.wms-ops { white-space: nowrap; }
+
+.wms-tag { display: inline-block; padding: 1px 8px; border-radius: 20px; font-size: 12px; }
+.wms-tag-ok { background: #dcfce7; color: #15803d; }
+.wms-tag-off { background: #fee2e2; color: #b91c1c; }
+
+/* ---------------- 分页 ---------------- */
+.wms-pager { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 13px; }
+.wms-pager-info { color: var(--wms-muted); margin-right: auto; }
+
+/* ---------------- 登录 / 注册 ---------------- */
+.wms-login-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(1200px 500px at 50% -10%, #dbeafe 0%, var(--wms-bg) 60%);
+  padding: 24px;
+}
+.wms-login-card {
+  width: 380px;
+  background: var(--wms-card);
+  border: 1px solid var(--wms-border);
+  border-radius: 14px;
+  padding: 28px 26px 22px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, .08);
+}
+.wms-login-head { text-align: center; margin-bottom: 18px; }
+.wms-login-head h1 { margin: 0; font-size: 21px; letter-spacing: 1px; }
+.wms-login-head p { margin: 4px 0 0; color: var(--wms-muted); font-size: 12px; letter-spacing: .5px; }
+
+.wms-field { display: block; margin-bottom: 14px; }
+.wms-field span { display: block; font-size: 13px; color: #475569; margin-bottom: 6px; }
+.wms-field input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--wms-border);
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+.wms-field input:focus { border-color: var(--wms-primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, .12); }
+
+.wms-form-error { color: var(--wms-danger); font-size: 13px; margin: 0 0 10px; }
+.wms-form-ok { color: var(--wms-ok); font-size: 13px; margin: 0 0 10px; }
+
+.wms-login-foot {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--wms-muted);
+  text-align: center;
+}
+
+/* ---------------- 首页 ---------------- */
+.wms-stat-row { display: flex; gap: 14px; margin-top: 16px; flex-wrap: wrap; }
+.wms-stat {
+  flex: 1;
+  min-width: 120px;
+  background: #f8fafc;
+  border: 1px solid var(--wms-border);
+  border-radius: 10px;
+  padding: 14px;
+}
+.wms-stat strong { display: block; font-size: 22px; color: var(--wms-primary); }
+.wms-stat span { color: var(--wms-muted); font-size: 12px; }
+.wms-list { margin: 8px 0 0; padding-left: 20px; color: #475569; }
+.wms-list li { margin-bottom: 6px; }
+
+.wms-placeholder { margin-top: 12px; padding: 18px; border: 1px dashed var(--wms-border); border-radius: 10px; color: var(--wms-muted); }
+
+/* ---------------- 提示 ---------------- */
+.wms-toast {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #fff;
+  background: #334155;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, .18);
+  animation: wms-toast-in .18s ease-out;
+}
+.wms-toast-error { background: #dc2626; }
+.wms-toast-success { background: #16a34a; }
+.wms-toast-out { opacity: 0; transition: opacity .3s; }
+
+@keyframes wms-toast-in {
+  from { opacity: 0; transform: translate(-50%, -8px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
