@@ -1,15 +1,16 @@
 import axios from 'axios'
 import { toast } from '@/utils/toast'
 import { clearUser } from '@/utils/auth'
+import { API_BASE } from '@/utils/env'
 
 /**
  * 全局唯一 axios 实例。
- * - baseURL 固定 '/api'，由 Vite 代理转发到 http://localhost:8090/warehouse/api
+ * - baseURL：开发 '/api'（Vite 代理）／生产 '/warehouse/api'（同域部署）
  * - withCredentials：后端是 HttpSession 登录，必须带 Cookie
  * - 成功时直接返回 data，失败统一弹提示；401 清登录态跳登录页
  */
 const request = axios.create({
-  baseURL: '/api',
+  baseURL: API_BASE,
   timeout: 10000,
   withCredentials: true
 })

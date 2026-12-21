@@ -2,7 +2,13 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { fileURLToPath, URL } from 'node:url'
 
-export default defineConfig({
+/**
+ * 开发：vite dev（5173），/api 与 /upload 代理到 8090，改 cookiePath 避免 session 丢失。
+ * 生产：npm run deploy → 产物拷进 Tomcat 的 warehouse 应用目录，单端口 8090 访问
+ *       http://localhost:8090/warehouse/ ，因此 base 要带 /warehouse/。
+ */
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? '/warehouse/' : '/',
   plugins: [vue()],
   resolve: {
     alias: {
@@ -13,16 +19,12 @@ export default defineConfig({
     port: 5173,
     open: false,
     proxy: {
-      // 后端 context path 是 /warehouse，所以 /api/** 要重写为 /warehouse/api/**
-      // cookiePathRewrite: 后端 Set-Cookie 的 Path=/warehouse，浏览器不会把它带给 /api/**，
-      // 会让 session 丢失（表现为登录后立刻 401 跳回登录页），这里统一改写成 /
       '/api': {
         target: 'http://localhost:8090',
         changeOrigin: true,
         cookiePathRewrite: '/',
         rewrite: (path) => '/warehouse' + path
       },
-      // 商品图片等上传文件（UploadUtil 存到 webapp/upload/），开发环境同样要代理
       '/upload': {
         target: 'http://localhost:8090',
         changeOrigin: true,
@@ -30,4 +32,4 @@ export default defineConfig({
       }
     }
   }
-})
+}))

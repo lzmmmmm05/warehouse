@@ -125,6 +125,17 @@ warehouse/
    ```
    打开 `http://localhost:5173`，`/api` 请求会代理到 8090 的后端。
 
+5. **单端口部署（演示 / 答辩推荐）**：把前端打好的包直接放进 Tomcat 的 warehouse 应用，只用 8090 一个端口。
+   ```bash
+   cd frontend
+   npm run deploy        # = vite build + 拷贝 dist 到 webapps/warehouse
+   ```
+   然后访问 `http://localhost:8090/warehouse/`（生产构建里接口地址自动是 `/warehouse/api`）。
+   目标目录不是默认的 `E:/dev/tomcat-9/webapps/warehouse` 时用环境变量指定：
+   ```bash
+   TOMCAT_WEBAPP=D:/apache-tomcat-9.0.x/webapps/warehouse npm run deploy
+   ```
+
 ## 七、Git 协作约定
 
 - **只提交源码、`pom.xml`、Mapper XML、`sql/`、`README.md`、配置模板**。
@@ -155,3 +166,8 @@ warehouse/
 
 1. 前端 `/api` 代理必须带 `cookiePathRewrite: '/'`（后端 Cookie 的 Path 是 `/warehouse`，不改写会导致登录后立刻 401 回登录页）；
 2. 前端页面全部走 `src/api/*.js`，不要在组件里写 `axios` 或 `http://localhost:8090`。
+
+另外两条已经踩过的坑，别再犯：
+
+3. **`EncodingFilter` 只能映射 `/api/*`**：映射 `/*` 会给 js/css/html 也设置响应编码，Tomcat 静态资源会被转码，页面中文变乱码、JS 哈希对不上（表现为白屏）。
+4. **前端生产构建的 `base` 必须是 `/warehouse/`**（`vite.config.js` 已按 `command === 'build'` 处理），否则单端口部署后资源 404。

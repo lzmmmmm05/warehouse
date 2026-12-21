@@ -6,14 +6,15 @@
 
     <display-name>warehouse</display-name>
 
-    <!-- 1. 编码过滤器：必须第一个生效 -->
+    <!-- 1. 编码过滤器：只处理接口请求。若映射 /* 会给静态文件（js/css/html）也设响应编码，
+         导致 Tomcat 静态资源被转码、中文变成乱码。 -->
     <filter>
         <filter-name>encodingFilter</filter-name>
         <filter-class>com.tianshi.filter.EncodingFilter</filter-class>
     </filter>
     <filter-mapping>
         <filter-name>encodingFilter</filter-name>
-        <url-pattern>/*</url-pattern>
+        <url-pattern>/api/*</url-pattern>
     </filter-mapping>
 
     <!-- 2. 登录拦截：/api/** 未登录返回 401 -->

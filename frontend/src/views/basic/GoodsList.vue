@@ -21,7 +21,7 @@
           <tr v-for="row in list" :key="row.id">
             <td>{{ row.goodsNo }}</td>
             <td>
-              <img v-if="row.imageUrl" :src="row.imageUrl" class="wms-thumb" alt="" />
+              <img v-if="row.imageUrl" :src="assetUrl(row.imageUrl)" class="wms-thumb" alt="" />
               {{ row.goodsName }}
             </td>
             <td>{{ categoryName(row.categoryId) }}</td>
@@ -90,6 +90,7 @@ import supplierApi from '@/api/supplier'
 import dictApi from '@/api/dict'
 import { hasPerm } from '@/utils/auth'
 import { toast } from '@/utils/toast'
+import { assetUrl } from '@/utils/env'
 import WmsPager from '@/components/WmsPager.vue'
 import WmsDialog from '@/components/WmsDialog.vue'
 import useCrud from '@/composables/useCrud'
