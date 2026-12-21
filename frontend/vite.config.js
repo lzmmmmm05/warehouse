@@ -14,9 +14,12 @@ export default defineConfig({
     open: false,
     proxy: {
       // 后端 context path 是 /warehouse，所以 /api/** 要重写为 /warehouse/api/**
+      // cookiePathRewrite: 后端 Set-Cookie 的 Path=/warehouse，浏览器不会把它带给 /api/**，
+      // 会让 session 丢失（表现为登录后立刻 401 跳回登录页），这里统一改写成 /
       '/api': {
         target: 'http://localhost:8090',
         changeOrigin: true,
+        cookiePathRewrite: '/',
         rewrite: (path) => '/warehouse' + path
       }
     }

@@ -106,6 +106,7 @@ code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; font-size: 12p
   border: 1px solid var(--wms-border);
   border-radius: 10px;
   padding: 18px;
+  overflow-x: auto;   /* 窄屏时表格横向滚动，不挤压操作列 */
 }
 .wms-card h2 { margin: 0 0 4px; font-size: 17px; }
 .wms-card h3 { margin: 0 0 10px; font-size: 15px; }
@@ -119,7 +120,7 @@ code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; font-size: 12p
   font-size: 13px;
 }
 
-.wms-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+.wms-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; min-width: 620px; }
 .wms-table th, .wms-table td {
   text-align: left;
   padding: 9px 10px;
@@ -261,3 +262,56 @@ code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; font-size: 12p
   from { opacity: 0; transform: translate(-50%, -8px); }
   to { opacity: 1; transform: translate(-50%, 0); }
 }
+/* ---------------- 弹窗 ---------------- */
+.wms-mask {
+  position: fixed; inset: 0; z-index: 900;
+  background: rgba(15, 23, 42, .45);
+  display: grid; place-items: center;
+  padding: 20px;
+}
+.wms-dialog {
+  background: #fff; border-radius: 12px;
+  max-height: 88vh; display: flex; flex-direction: column;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, .28);
+  max-width: 100%;
+}
+.wms-dialog-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px; border-bottom: 1px solid var(--wms-border);
+}
+.wms-dialog-head h3 { margin: 0; font-size: 15px; }
+.wms-dialog-close {
+  border: none; background: transparent; font-size: 20px; line-height: 1;
+  cursor: pointer; color: var(--wms-muted);
+}
+.wms-dialog-body { padding: 16px 18px; overflow-y: auto; }
+.wms-dialog-foot {
+  display: flex; justify-content: flex-end; gap: 8px;
+  padding: 12px 18px; border-top: 1px solid var(--wms-border);
+}
+
+/* ---------------- 表单细节 ---------------- */
+.wms-block { width: 100%; height: 34px; }
+.wms-input-sm { width: 86px; min-width: 0; }
+.wms-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.wms-check {
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 4px; font-size: 13px; border-radius: 6px;
+}
+.wms-check:hover { background: #f5f8ff; }
+.wms-tree-box {
+  max-height: 46vh; overflow-y: auto;
+  border: 1px solid var(--wms-border); border-radius: 8px; padding: 8px;
+}
+.wms-thumb { width: 26px; height: 26px; object-fit: cover; border-radius: 4px; vertical-align: middle; margin-right: 6px; }
+
+/* ---------------- 字典左右分栏 ---------------- */
+.wms-split { display: flex; gap: 16px; margin-top: 12px; }
+.wms-split-left { width: 190px; flex: 0 0 190px; border-right: 1px solid var(--wms-border); padding-right: 10px; }
+.wms-split-right { flex: 1; min-width: 0; }
+.wms-side-item {
+  padding: 8px 10px; border-radius: 7px; cursor: pointer; font-size: 13px;
+}
+.wms-side-item small { display: block; color: var(--wms-muted); font-size: 11px; }
+.wms-side-item:hover { background: #f5f8ff; }
+.wms-side-item.active { background: #e8f0ff; color: var(--wms-primary); font-weight: 600; }
