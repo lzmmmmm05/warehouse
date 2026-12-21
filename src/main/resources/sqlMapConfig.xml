@@ -35,5 +35,8 @@
         <mapper resource="mappers/DictTypeMapper.xml"/>
         <mapper resource="mappers/DictItemMapper.xml"/>
         <mapper resource="mappers/OperLogMapper.xml"/>
+        <mapper resource="mappers/CategoryMapper.xml"/>
+        <mapper resource="mappers/SupplierMapper.xml"/>
+        <mapper resource="mappers/GoodsMapper.xml"/>
     </mappers>
 </configuration>

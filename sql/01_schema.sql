@@ -177,6 +177,7 @@ CREATE TABLE goods (
   unit_price  DECIMAL(12,2) NOT NULL DEFAULT 0.00   COMMENT '单价',
   safety_qty  DECIMAL(12,2) NOT NULL DEFAULT 0.00   COMMENT '安全库存',
   supplier_id BIGINT        DEFAULT NULL            COMMENT '默认供应商id',
+  image_url   VARCHAR(255)  DEFAULT NULL            COMMENT '商品图片路径',
   status      TINYINT       NOT NULL DEFAULT 1      COMMENT '1启用 0停用',
   remark      VARCHAR(255)  DEFAULT NULL            COMMENT '备注',
   create_time DATETIME      DEFAULT NULL            COMMENT '创建时间',

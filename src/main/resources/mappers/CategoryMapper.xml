@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tianshi.dao.CategoryDao">
+
+    <sql id="cols">
+        id, category_code, category_name, parent_id, sort, status, remark, create_time, update_time
+    </sql>
+
+    <sql id="keywordWhere">
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (category_code LIKE CONCAT('%', #{keyword}, '%')
+                     OR category_name LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+    </sql>
+
+    <select id="selectById" resultType="com.tianshi.entity.Category">
+        SELECT <include refid="cols"/> FROM category WHERE id = #{id}
+    </select>
+
+    <select id="selectAll" resultType="com.tianshi.entity.Category">
+        SELECT <include refid="cols"/> FROM category ORDER BY sort ASC, id ASC
+    </select>
+
+    <select id="countByKeyword" resultType="long">
+        SELECT COUNT(*) FROM category
+        <include refid="keywordWhere"/>
+    </select>
+
+    <select id="selectPage" resultType="com.tianshi.entity.Category">
+        SELECT <include refid="cols"/> FROM category
+        <include refid="keywordWhere"/>
+        ORDER BY sort ASC, id ASC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countByCode" resultType="int">
+        SELECT COUNT(*) FROM category
+        WHERE category_code = #{code}
+        <if test="excludeId != null">
+            AND id != #{excludeId}
+        </if>
+    </select>
+
+    <select id="countChildren" resultType="long">
+        SELECT COUNT(*) FROM category WHERE parent_id = #{parentId}
+    </select>
+
+    <select id="countGoods" resultType="long">
+        SELECT COUNT(*) FROM goods WHERE category_id = #{categoryId}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO category (category_code, category_name, parent_id, sort, status, remark,
+                              create_time, update_time)
+        VALUES (#{categoryCode}, #{categoryName}, #{parentId}, #{sort}, #{status}, #{remark},
+                #{createTime}, #{updateTime})
+    </insert>
+
+    <update id="updateById">
+        UPDATE category
+        <set>
+            <if test="categoryCode != null">category_code = #{categoryCode},</if>
+            <if test="categoryName != null">category_name = #{categoryName},</if>
+            <if test="parentId != null">parent_id = #{parentId},</if>
+            <if test="sort != null">sort = #{sort},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            update_time = #{updateTime}
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM category WHERE id = #{id}
+    </delete>
+
+</mapper>

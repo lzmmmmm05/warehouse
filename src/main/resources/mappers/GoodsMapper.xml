@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tianshi.dao.GoodsDao">
+
+    <sql id="cols">
+        id, goods_no, goods_name, category_id, spec, unit, unit_price, safety_qty,
+        supplier_id, image_url, status, remark, create_time, update_time
+    </sql>
+
+    <!-- 动态 SQL：关键字 / 分类 / 供应商 / 状态，条件为空不拼接 -->
+    <sql id="pageWhere">
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (goods_no LIKE CONCAT('%', #{keyword}, '%')
+                     OR goods_name LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="categoryId != null and categoryId > 0">
+                AND category_id = #{categoryId}
+            </if>
+            <if test="supplierId != null and supplierId > 0">
+                AND supplier_id = #{supplierId}
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+        </where>
+    </sql>
+
+    <select id="selectById" resultType="com.tianshi.entity.Goods">
+        SELECT <include refid="cols"/> FROM goods WHERE id = #{id}
+    </select>
+
+    <select id="countByKeyword" resultType="long">
+        SELECT COUNT(*) FROM goods
+        <include refid="pageWhere"/>
+    </select>
+
+    <select id="selectPage" resultType="com.tianshi.entity.Goods">
+        SELECT <include refid="cols"/> FROM goods
+        <include refid="pageWhere"/>
+        ORDER BY id DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countByGoodsNo" resultType="int">
+        SELECT COUNT(*) FROM goods
+        WHERE goods_no = #{goodsNo}
+        <if test="excludeId != null">
+            AND id != #{excludeId}
+        </if>
+    </select>
+
+    <select id="countInboundItems" resultType="long">
+        SELECT COUNT(*) FROM inbound_order_item WHERE goods_id = #{goodsId}
+    </select>
+
+    <select id="countOutboundItems" resultType="long">
+        SELECT COUNT(*) FROM outbound_order_item WHERE goods_id = #{goodsId}
+    </select>
+
+    <select id="countInventory" resultType="long">
+        SELECT COUNT(*) FROM inventory WHERE goods_id = #{goodsId}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO goods (goods_no, goods_name, category_id, spec, unit, unit_price,
+                           safety_qty, supplier_id, image_url, status, remark,
+                           create_time, update_time)
+        VALUES (#{goodsNo}, #{goodsName}, #{categoryId}, #{spec}, #{unit}, #{unitPrice},
+                #{safetyQty}, #{supplierId}, #{imageUrl}, #{status}, #{remark},
+                #{createTime}, #{updateTime})
+    </insert>
+
+    <update id="updateById">
+        UPDATE goods
+        <set>
+            <if test="goodsName != null">goods_name = #{goodsName},</if>
+            <if test="categoryId != null">category_id = #{categoryId},</if>
+            <if test="spec != null">spec = #{spec},</if>
+            <if test="unit != null">unit = #{unit},</if>
+            <if test="unitPrice != null">unit_price = #{unitPrice},</if>
+            <if test="safetyQty != null">safety_qty = #{safetyQty},</if>
+            <if test="supplierId != null">supplier_id = #{supplierId},</if>
+            <if test="imageUrl != null">image_url = #{imageUrl},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            update_time = #{updateTime}
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM goods WHERE id = #{id}
+    </delete>
+
+</mapper>
