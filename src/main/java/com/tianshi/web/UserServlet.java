@@ -68,11 +68,15 @@ public class UserServlet extends BaseServlet {
 
     private Object list(HttpServletRequest req) {
         PageResult<User> page = userService.page(param(req, "keyword"), pageNum(req), pageSize(req));
+        // 分配角色弹窗需要回显用户已有角色
+        page.getList().forEach(u -> u.setRoleIds(userService.listRoleIds(u.getId())));
         return Result.ok(page);
     }
 
     private Object get(HttpServletRequest req) {
-        return Result.ok(userService.getById(requiredId(req)));
+        User user = userService.getById(requiredId(req));
+        user.setRoleIds(userService.listRoleIds(user.getId()));
+        return Result.ok(user);
     }
 
     private Object add(HttpServletRequest req) {

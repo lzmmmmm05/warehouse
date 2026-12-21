@@ -17,6 +17,7 @@ import SupplierList from '@/views/basic/SupplierList.vue'
 import InboundList from '@/views/stock/InboundList.vue'
 import OutboundList from '@/views/stock/OutboundList.vue'
 import InventoryList from '@/views/inventory/InventoryList.vue'
+import Profile from '@/views/profile/Profile.vue'
 
 /**
  * 路由 path 与 menu.path 一一对应（docs/命名规范.md §3.1）。
@@ -30,6 +31,7 @@ const routes = [
     component: MainLayout,
     children: [
       { path: '', name: 'Home', component: Home, meta: { title: '首页' } },
+      { path: 'profile', name: 'Profile', component: Profile, meta: { title: '个人中心' } },
       { path: 'user', name: 'UserList', component: UserList, meta: { title: '用户管理', perm: 'user:list' } },
       { path: 'role', name: 'RoleList', component: RoleList, meta: { title: '角色管理', perm: 'role:list' } },
       { path: 'menu', name: 'MenuList', component: MenuList, meta: { title: '菜单管理', perm: 'menu:list' } },

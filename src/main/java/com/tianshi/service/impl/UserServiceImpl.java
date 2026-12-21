@@ -174,4 +174,36 @@ public class UserServiceImpl implements UserService {
             return session.getMapper(UserRoleDao.class).selectRoleIdsByUserId(id);
         }
     }
+
+    @Override
+    public void updateProfile(Long id, String realName, String phone) {
+        User user = new User();
+        user.setId(id);
+        user.setRealName(realName);
+        user.setPhone(phone);
+        update(user);
+    }
+
+    @Override
+    public void changePassword(Long id, String oldPassword, String newPassword) {
+        if (newPassword == null || newPassword.length() < 6) {
+            throw new BizException(Code.BAD_REQUEST, "新密码至少 6 位");
+        }
+        try (SqlSession session = MybatisUtil.getSession()) {
+            UserDao dao = session.getMapper(UserDao.class);
+            User user = dao.selectById(id);
+            if (user == null) {
+                throw new BizException(Code.NOT_FOUND, "用户不存在");
+            }
+            if (!PasswordUtil.matches(oldPassword, user.getSalt(), user.getPassword())) {
+                throw new BizException(Code.BAD_CREDENTIALS, "原密码不正确");
+            }
+            if (PasswordUtil.matches(newPassword, user.getSalt(), user.getPassword())) {
+                throw new BizException(Code.BAD_REQUEST, "新密码不能与原密码相同");
+            }
+            String salt = PasswordUtil.randomSalt();
+            dao.updatePassword(id, PasswordUtil.encrypt(newPassword, salt), salt, new Date());
+            session.commit();
+        }
+    }
 }

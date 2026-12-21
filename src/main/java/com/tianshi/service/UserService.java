@@ -26,4 +26,12 @@ public interface UserService {
     void assignRoles(Long id, List<Long> roleIds);
 
     List<Long> listRoleIds(Long id);
+
+    // ---------------- 个人中心 ----------------
+
+    /** 修改自己的资料（姓名、手机） */
+    void updateProfile(Long id, String realName, String phone);
+
+    /** 修改自己的密码，需校验旧密码 */
+    void changePassword(Long id, String oldPassword, String newPassword);
 }

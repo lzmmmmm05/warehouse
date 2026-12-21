@@ -32,7 +32,9 @@
       <header class="wms-topbar">
         <div class="wms-topbar-title">{{ pageTitle }}</div>
         <div class="wms-topbar-user">
-          <span class="wms-user-name">{{ user.realName || user.username }}</span>
+          <router-link to="/profile" class="wms-user-name" title="个人中心">
+            {{ user.realName || user.username }}
+          </router-link>
           <span class="wms-user-roles">{{ roleText }}</span>
           <button class="wms-btn wms-btn-plain" @click="logout">退出</button>
         </div>

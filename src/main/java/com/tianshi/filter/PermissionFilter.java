@@ -31,6 +31,7 @@ public class PermissionFilter implements Filter {
     /** 无需权限码的接口（已登录即可） */
     private static final String[] NO_PERM_PREFIX = {
             "/api/user/current",
+            "/api/profile",
             "/api/dict/items"
     };
 
