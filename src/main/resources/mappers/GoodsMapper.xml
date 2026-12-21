@@ -4,25 +4,15 @@
 <mapper namespace="com.tianshi.dao.GoodsDao">
 
     <sql id="cols">
-        id, goods_no, goods_name, category_id, spec, unit, unit_price, safety_qty,
-        supplier_id, image_url, status, remark, create_time, update_time
+        id, goods_no, goods_name, spec, unit, unit_price, safety_qty,
+        image_url, status, remark, create_time, update_time
     </sql>
 
-    <!-- 动态 SQL：关键字 / 分类 / 供应商 / 状态，条件为空不拼接 -->
     <sql id="pageWhere">
         <where>
             <if test="keyword != null and keyword != ''">
                 AND (goods_no LIKE CONCAT('%', #{keyword}, '%')
                      OR goods_name LIKE CONCAT('%', #{keyword}, '%'))
-            </if>
-            <if test="categoryId != null and categoryId > 0">
-                AND category_id = #{categoryId}
-            </if>
-            <if test="supplierId != null and supplierId > 0">
-                AND supplier_id = #{supplierId}
-            </if>
-            <if test="status != null">
-                AND status = #{status}
             </if>
         </where>
     </sql>
@@ -59,16 +49,12 @@
         SELECT COUNT(*) FROM outbound_order_item WHERE goods_id = #{goodsId}
     </select>
 
-    <select id="countInventory" resultType="long">
-        SELECT COUNT(*) FROM inventory WHERE goods_id = #{goodsId}
-    </select>
-
     <insert id="insert" useGeneratedKeys="true" keyProperty="id">
-        INSERT INTO goods (goods_no, goods_name, category_id, spec, unit, unit_price,
-                           safety_qty, supplier_id, image_url, status, remark,
+        INSERT INTO goods (goods_no, goods_name, spec, unit, unit_price,
+                           safety_qty, image_url, status, remark,
                            create_time, update_time)
-        VALUES (#{goodsNo}, #{goodsName}, #{categoryId}, #{spec}, #{unit}, #{unitPrice},
-                #{safetyQty}, #{supplierId}, #{imageUrl}, #{status}, #{remark},
+        VALUES (#{goodsNo}, #{goodsName}, #{spec}, #{unit}, #{unitPrice},
+                #{safetyQty}, #{imageUrl}, #{status}, #{remark},
                 #{createTime}, #{updateTime})
     </insert>
 
@@ -76,12 +62,10 @@
         UPDATE goods
         <set>
             <if test="goodsName != null">goods_name = #{goodsName},</if>
-            <if test="categoryId != null">category_id = #{categoryId},</if>
             <if test="spec != null">spec = #{spec},</if>
             <if test="unit != null">unit = #{unit},</if>
             <if test="unitPrice != null">unit_price = #{unitPrice},</if>
             <if test="safetyQty != null">safety_qty = #{safetyQty},</if>
-            <if test="supplierId != null">supplier_id = #{supplierId},</if>
             <if test="imageUrl != null">image_url = #{imageUrl},</if>
             <if test="status != null">status = #{status},</if>
             <if test="remark != null">remark = #{remark},</if>

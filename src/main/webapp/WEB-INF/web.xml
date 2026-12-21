@@ -6,8 +6,7 @@
 
     <display-name>warehouse</display-name>
 
-    <!-- 1. 编码过滤器：只处理接口请求。若映射 /* 会给静态文件（js/css/html）也设响应编码，
-         导致 Tomcat 静态资源被转码、中文变成乱码。 -->
+    <!-- 1. 编码过滤器：只处理接口请求，避免把静态资源（js/css/html）转码 -->
     <filter>
         <filter-name>encodingFilter</filter-name>
         <filter-class>com.tianshi.filter.EncodingFilter</filter-class>
@@ -24,16 +23,6 @@
     </filter>
     <filter-mapping>
         <filter-name>loginFilter</filter-name>
-        <url-pattern>/api/*</url-pattern>
-    </filter-mapping>
-
-    <!-- 3. 权限拦截：URL 模块+动作 → 权限码，不匹配返回 403 -->
-    <filter>
-        <filter-name>permissionFilter</filter-name>
-        <filter-class>com.tianshi.filter.PermissionFilter</filter-class>
-    </filter>
-    <filter-mapping>
-        <filter-name>permissionFilter</filter-name>
         <url-pattern>/api/*</url-pattern>
     </filter-mapping>
 

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tianshi.dao.InventoryDao">
+
+    <!-- 库存 = 已审核(status=2)入库明细合计 - 已审核(status=2)出库明细合计 -->
+    <sql id="stockSelect">
+        SELECT g.id AS goods_id, g.goods_no, g.goods_name, g.spec, g.unit, g.safety_qty,
+               COALESCE(inb.qty, 0) - COALESCE(outb.qty, 0) AS stock_qty
+        FROM goods g
+        LEFT JOIN (
+            SELECT i.goods_id, SUM(i.in_qty) AS qty
+            FROM inbound_order_item i
+            JOIN inbound_order o ON o.id = i.order_id AND o.status = 2
+            GROUP BY i.goods_id
+        ) inb ON inb.goods_id = g.id
+        LEFT JOIN (
+            SELECT i.goods_id, SUM(i.out_qty) AS qty
+            FROM outbound_order_item i
+            JOIN outbound_order o ON o.id = i.order_id AND o.status = 2
+            GROUP BY i.goods_id
+        ) outb ON outb.goods_id = g.id
+    </sql>
+
+    <sql id="pageWhere">
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (g.goods_no LIKE CONCAT('%', #{keyword}, '%')
+                     OR g.goods_name LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+    </sql>
+
+    <select id="countByKeyword" resultType="long">
+        SELECT COUNT(*) FROM goods g
+        <include refid="pageWhere"/>
+    </select>
+
+    <select id="selectPage" resultType="com.tianshi.entity.vo.InventoryView">
+        <include refid="stockSelect"/>
+        <include refid="pageWhere"/>
+        ORDER BY g.id
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="selectStockQty" resultType="java.math.BigDecimal">
+        SELECT
+            COALESCE((
+                SELECT SUM(i.in_qty) FROM inbound_order_item i
+                JOIN inbound_order o ON o.id = i.order_id AND o.status = 2
+                WHERE i.goods_id = #{goodsId}
+            ), 0)
+            -
+            COALESCE((
+                SELECT SUM(i.out_qty) FROM outbound_order_item i
+                JOIN outbound_order o ON o.id = i.order_id AND o.status = 2
+                WHERE i.goods_id = #{goodsId}
+            ), 0)
+    </select>
+
+</mapper>

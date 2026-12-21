@@ -19,7 +19,6 @@ import java.math.BigDecimal;
 /**
  * 商品信息模块：GET /api/goods/list | get?id=
  *               POST /api/goods/add | update | delete | upload（图片，字段名 file）
- * 权限码：goods:list / add / edit / delete
  */
 @WebServlet("/api/goods/*")
 @MultipartConfig(maxFileSize = 5 * 1024 * 1024, maxRequestSize = 10 * 1024 * 1024)
@@ -48,15 +47,8 @@ public class GoodsServlet extends BaseServlet {
     }
 
     private Object list(HttpServletRequest req) {
-        String categoryId = param(req, "categoryId");
-        String supplierId = param(req, "supplierId");
-        String status = param(req, "status");
         PageResult<Goods> page = goodsService.page(
-                param(req, "keyword"),
-                categoryId == null ? null : longParam(req, "categoryId", 0L),
-                supplierId == null ? null : longParam(req, "supplierId", 0L),
-                status == null ? null : intParam(req, "status", 1),
-                pageNum(req), pageSize(req));
+                param(req, "keyword"), pageNum(req), pageSize(req));
         return Result.ok(page);
     }
 
@@ -64,12 +56,10 @@ public class GoodsServlet extends BaseServlet {
         Goods goods = new Goods();
         goods.setGoodsNo(required(req, "goodsNo", "商品编号"));
         goods.setGoodsName(required(req, "goodsName", "商品名称"));
-        goods.setCategoryId(longParam(req, "categoryId", 0L));
         goods.setSpec(param(req, "spec"));
         goods.setUnit(param(req, "unit", "1"));
         goods.setUnitPrice(decimal(req, "unitPrice", "0"));
         goods.setSafetyQty(decimal(req, "safetyQty", "0"));
-        goods.setSupplierId(longParam(req, "supplierId", 0L));
         goods.setImageUrl(param(req, "imageUrl"));
         goods.setStatus(intParam(req, "status", 1));
         goods.setRemark(param(req, "remark"));
@@ -82,9 +72,6 @@ public class GoodsServlet extends BaseServlet {
         Goods goods = new Goods();
         goods.setId(requiredId(req));
         goods.setGoodsName(param(req, "goodsName"));
-        if (param(req, "categoryId") != null) {
-            goods.setCategoryId(longParam(req, "categoryId", 0L));
-        }
         goods.setSpec(param(req, "spec"));
         goods.setUnit(param(req, "unit"));
         if (param(req, "unitPrice") != null) {
@@ -92,9 +79,6 @@ public class GoodsServlet extends BaseServlet {
         }
         if (param(req, "safetyQty") != null) {
             goods.setSafetyQty(decimal(req, "safetyQty", "0"));
-        }
-        if (param(req, "supplierId") != null) {
-            goods.setSupplierId(longParam(req, "supplierId", 0L));
         }
         goods.setImageUrl(param(req, "imageUrl"));
         if (param(req, "status") != null) {

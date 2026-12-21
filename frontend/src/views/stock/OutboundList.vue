@@ -6,7 +6,7 @@
         <div class="wms-toolbar-actions">
           <input v-model.trim="keyword" class="wms-input" placeholder="搜索单据号/客户" @keyup.enter="search" />
           <button class="wms-btn wms-btn-plain" @click="search">查询</button>
-          <button v-if="hasPerm('outbound:add')" class="wms-btn wms-btn-primary" @click="openAdd">+ 新建出库单</button>
+          <button class="wms-btn wms-btn-primary" @click="openAdd">+ 新建出库单</button>
         </div>
       </div>
 
@@ -25,8 +25,8 @@
             <td>{{ row.createBy || '-' }}<br /><small class="wms-muted">{{ row.createTime || '' }}</small></td>
             <td class="wms-ops">
               <button class="wms-btn wms-btn-link" @click="openDetail(row)">明细</button>
-              <button v-if="hasPerm('outbound:audit') && row.status === 1" class="wms-btn wms-btn-link" @click="audit(row)">审核出库</button>
-              <button v-if="hasPerm('outbound:delete') && row.status !== 2" class="wms-btn wms-btn-link" @click="remove(row)">删除</button>
+              <button v-if="row.status === 1" class="wms-btn wms-btn-link" @click="audit(row)">审核出库</button>
+              <button v-if="row.status !== 2" class="wms-btn wms-btn-link" @click="remove(row)">删除</button>
             </td>
           </tr>
           <tr v-if="list.length === 0"><td colspan="8" class="wms-empty">暂无出库单</td></tr>
@@ -93,10 +93,8 @@
 import { computed, onMounted, reactive, ref } from 'vue'
 import outboundApi from '@/api/outbound'
 import goodsApi from '@/api/goods'
-import dictApi from '@/api/dict'
-import { getUser, hasPerm } from '@/utils/auth'
 import { toast } from '@/utils/toast'
-import { ORDER_STATUS_TEXT } from '@/utils/const'
+import { ORDER_STATUS_TEXT, OUTBOUND_TYPE_OPTIONS } from '@/utils/const'
 import WmsPager from '@/components/WmsPager.vue'
 import WmsDialog from '@/components/WmsDialog.vue'
 import useCrud from '@/composables/useCrud'
@@ -104,8 +102,8 @@ import useCrud from '@/composables/useCrud'
 const { list, total, query, load, search, onPage } = useCrud(outboundApi)
 const keyword = query.keyword
 
+const outTypes = OUTBOUND_TYPE_OPTIONS
 const goods = ref([])
-const outTypes = ref([])
 const saving = ref(false)
 const formVisible = ref(false)
 const detailVisible = ref(false)
@@ -124,11 +122,10 @@ const totalAmt = computed(() =>
 onMounted(async () => {
   load()
   try { goods.value = (await goodsApi.list({ pageNum: 1, pageSize: 200 })).list || [] } catch (e) { goods.value = [] }
-  try { outTypes.value = (await dictApi.items('outbound_type')) || [] } catch (e) { outTypes.value = [] }
 })
 
 function typeText(v) {
-  const t = outTypes.value.find((x) => x.itemValue === v)
+  const t = outTypes.find((x) => x.itemValue === v)
   return t ? t.itemText : v || '-'
 }
 function statusText(s) {
@@ -159,9 +156,6 @@ async function save() {
       customerName: form.customerName,
       outType: form.outType,
       remark: form.remark,
-      totalQty: totalQty.value,
-      totalAmt: totalAmt.value,
-      createBy: (getUser() || {}).username,
       items: valid
     })
     toast('出库单已创建（待审核）', 'success')
@@ -180,12 +174,12 @@ async function openDetail(row) {
   try {
     Object.assign(detail, await outboundApi.get(row.id))
   } catch (e) {
-    // 后端未实现 detail 时只显示表头
+    // ignore
   }
 }
 
 async function audit(row) {
-  if (!confirm(`确认审核出库单 ${row.orderNo}？审核后将扣减库存，库存不足会失败。`)) return
+  if (!confirm(`确认审核出库单 ${row.orderNo}？审核后库存会减少，库存不足会失败。`)) return
   try {
     await outboundApi.audit(row.id)
     toast('审核成功，库存已扣减', 'success')

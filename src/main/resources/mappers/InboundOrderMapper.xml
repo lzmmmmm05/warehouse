@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tianshi.dao.InboundOrderDao">
+
+    <sql id="cols">
+        id, order_no, in_type, total_qty, total_amt, status, remark,
+        create_by, create_time, audit_by, audit_time
+    </sql>
+
+    <sql id="pageWhere">
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND order_no LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+        </where>
+    </sql>
+
+    <select id="countByKeyword" resultType="long">
+        SELECT COUNT(*) FROM inbound_order
+        <include refid="pageWhere"/>
+    </select>
+
+    <select id="selectPage" resultType="com.tianshi.entity.InboundOrder">
+        SELECT <include refid="cols"/> FROM inbound_order
+        <include refid="pageWhere"/>
+        ORDER BY id DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="selectById" resultType="com.tianshi.entity.InboundOrder">
+        SELECT <include refid="cols"/> FROM inbound_order WHERE id = #{id}
+    </select>
+
+    <select id="selectItemsByOrderId" resultType="com.tianshi.entity.InboundOrderItem">
+        SELECT i.id, i.order_id, i.goods_id, i.in_qty, i.unit_price, i.total_amt, i.remark,
+               g.goods_no, g.goods_name
+        FROM inbound_order_item i
+        LEFT JOIN goods g ON g.id = i.goods_id
+        WHERE i.order_id = #{orderId}
+        ORDER BY i.id
+    </select>
+
+    <select id="selectMaxOrderNo" resultType="string">
+        SELECT MAX(order_no) FROM inbound_order
+        WHERE order_no LIKE CONCAT(#{prefix}, '%')
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO inbound_order (order_no, in_type, total_qty, total_amt, status, remark,
+                                   create_by, create_time)
+        VALUES (#{orderNo}, #{inType}, #{totalQty}, #{totalAmt}, #{status}, #{remark},
+                #{createBy}, #{createTime})
+    </insert>
+
+    <insert id="insertItem" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO inbound_order_item (order_id, goods_id, in_qty, unit_price, total_amt, remark)
+        VALUES (#{orderId}, #{goodsId}, #{inQty}, #{unitPrice}, #{totalAmt}, #{remark})
+    </insert>
+
+    <update id="updateStatus">
+        UPDATE inbound_order
+        SET status = #{status}, audit_by = #{auditBy}, audit_time = #{auditTime}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteItemsByOrderId">
+        DELETE FROM inbound_order_item WHERE order_id = #{orderId}
+    </delete>
+
+    <delete id="deleteById">
+        DELETE FROM inbound_order WHERE id = #{id}
+    </delete>
+
+</mapper>

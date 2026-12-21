@@ -10,16 +10,9 @@ public interface GoodsDao {
 
     Goods selectById(@Param("id") Long id);
 
-    /** 动态条件统计：keyword / categoryId / supplierId / status 均可为 null */
-    long countByKeyword(@Param("keyword") String keyword,
-                        @Param("categoryId") Long categoryId,
-                        @Param("supplierId") Long supplierId,
-                        @Param("status") Integer status);
+    long countByKeyword(@Param("keyword") String keyword);
 
     List<Goods> selectPage(@Param("keyword") String keyword,
-                           @Param("categoryId") Long categoryId,
-                           @Param("supplierId") Long supplierId,
-                           @Param("status") Integer status,
                            @Param("offset") int offset,
                            @Param("limit") int limit);
 
@@ -31,9 +24,6 @@ public interface GoodsDao {
 
     /** 出库明细引用数量（删除前检查） */
     long countOutboundItems(@Param("goodsId") Long goodsId);
-
-    /** 库存台账是否已存在（删除前检查） */
-    long countInventory(@Param("goodsId") Long goodsId);
 
     int insert(Goods goods);
 

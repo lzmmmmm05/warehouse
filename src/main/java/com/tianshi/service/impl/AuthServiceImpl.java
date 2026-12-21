@@ -2,28 +2,17 @@ package com.tianshi.service.impl;
 
 import com.tianshi.common.BizException;
 import com.tianshi.common.Code;
-import com.tianshi.dao.MenuDao;
-import com.tianshi.dao.RoleDao;
 import com.tianshi.dao.UserDao;
-import com.tianshi.entity.Menu;
-import com.tianshi.entity.Role;
 import com.tianshi.entity.User;
 import com.tianshi.service.AuthService;
 import com.tianshi.util.MybatisUtil;
 import com.tianshi.util.PasswordUtil;
 import org.apache.ibatis.session.SqlSession;
 
-import java.util.ArrayList;
 import java.util.Date;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Set;
 
-/** 登录注册与权限加载实现。事务在 Service 内 commit（README §四.4）。 */
+/** 登录注册实现 */
 public class AuthServiceImpl implements AuthService {
-
-    /** 注册默认角色 */
-    private static final String DEFAULT_ROLE_CODE = "keeper";
 
     @Override
     public User login(String username, String password) {
@@ -39,7 +28,6 @@ public class AuthServiceImpl implements AuthService {
             if (!PasswordUtil.matches(password, user.getSalt(), user.getPassword())) {
                 throw new BizException(Code.BAD_CREDENTIALS, "用户名或密码错误");
             }
-            session.commit();
             // 会话里不放密码与盐
             user.setPassword(null);
             user.setSalt(null);
@@ -78,42 +66,11 @@ public class AuthServiceImpl implements AuthService {
             user.setCreateTime(now);
             user.setUpdateTime(now);
             userDao.insert(user);
-
-            RoleDao roleDao = session.getMapper(RoleDao.class);
-            Role role = roleDao.selectByCode(DEFAULT_ROLE_CODE);
-            if (role != null && user.getId() != null) {
-                roleDao.insertUserRole(user.getId(), role.getId());
-            }
             session.commit();
 
             user.setPassword(null);
             user.setSalt(null);
             return user;
-        }
-    }
-
-    @Override
-    public List<String> listRoleCodes(Long userId) {
-        try (SqlSession session = MybatisUtil.getSession()) {
-            List<String> codes = new ArrayList<>();
-            for (Role r : session.getMapper(RoleDao.class).selectByUserId(userId)) {
-                codes.add(r.getRoleCode());
-            }
-            return codes;
-        }
-    }
-
-    @Override
-    public Set<String> listPerms(Long userId) {
-        try (SqlSession session = MybatisUtil.getSession()) {
-            return new LinkedHashSet<>(session.getMapper(MenuDao.class).selectPermsByUserId(userId));
-        }
-    }
-
-    @Override
-    public List<Menu> listMenus(Long userId) {
-        try (SqlSession session = MybatisUtil.getSession()) {
-            return session.getMapper(MenuDao.class).selectMenusByUserId(userId);
         }
     }
 }

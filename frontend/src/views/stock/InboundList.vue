@@ -6,18 +6,17 @@
         <div class="wms-toolbar-actions">
           <input v-model.trim="keyword" class="wms-input" placeholder="搜索单据号" @keyup.enter="search" />
           <button class="wms-btn wms-btn-plain" @click="search">查询</button>
-          <button v-if="hasPerm('inbound:add')" class="wms-btn wms-btn-primary" @click="openAdd">+ 新建入库单</button>
+          <button class="wms-btn wms-btn-primary" @click="openAdd">+ 新建入库单</button>
         </div>
       </div>
 
       <table class="wms-table">
         <thead>
-          <tr><th>单据号</th><th>供应商</th><th>类型</th><th>总数量</th><th>总金额</th><th>状态</th><th>制单</th><th>操作</th></tr>
+          <tr><th>单据号</th><th>类型</th><th>总数量</th><th>总金额</th><th>状态</th><th>制单</th><th>操作</th></tr>
         </thead>
         <tbody>
           <tr v-for="row in list" :key="row.id">
             <td><code>{{ row.orderNo }}</code></td>
-            <td>{{ row.supplierName || row.supplierId || '-' }}</td>
             <td>{{ typeText(row.inType) }}</td>
             <td>{{ row.totalQty }}</td>
             <td>{{ row.totalAmt }}</td>
@@ -27,11 +26,11 @@
             <td>{{ row.createBy || '-' }}<br /><small class="wms-muted">{{ row.createTime || '' }}</small></td>
             <td class="wms-ops">
               <button class="wms-btn wms-btn-link" @click="openDetail(row)">明细</button>
-              <button v-if="hasPerm('inbound:audit') && row.status === 1" class="wms-btn wms-btn-link" @click="audit(row)">审核入库</button>
-              <button v-if="hasPerm('inbound:delete') && row.status !== 2" class="wms-btn wms-btn-link" @click="remove(row)">删除</button>
+              <button v-if="row.status === 1" class="wms-btn wms-btn-link" @click="audit(row)">审核入库</button>
+              <button v-if="row.status !== 2" class="wms-btn wms-btn-link" @click="remove(row)">删除</button>
             </td>
           </tr>
-          <tr v-if="list.length === 0"><td colspan="8" class="wms-empty">暂无入库单</td></tr>
+          <tr v-if="list.length === 0"><td colspan="7" class="wms-empty">暂无入库单</td></tr>
         </tbody>
       </table>
 
@@ -41,12 +40,6 @@
     <!-- 新建入库单 -->
     <WmsDialog v-model="formVisible" title="新建入库单" width="680px" :loading="saving" @confirm="save">
       <div class="wms-form-grid">
-        <label class="wms-field"><span>供应商</span>
-          <select v-model.number="form.supplierId" class="wms-select wms-block">
-            <option :value="0">请选择</option>
-            <option v-for="s in suppliers" :key="s.id" :value="s.id">{{ s.supplierName }}</option>
-          </select>
-        </label>
         <label class="wms-field"><span>入库类型</span>
           <select v-model="form.inType" class="wms-select wms-block">
             <option v-for="t in inTypes" :key="t.itemValue" :value="t.itemValue">{{ t.itemText }}</option>
@@ -101,12 +94,9 @@
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue'
 import inboundApi from '@/api/inbound'
-import supplierApi from '@/api/supplier'
 import goodsApi from '@/api/goods'
-import dictApi from '@/api/dict'
-import { getUser, hasPerm } from '@/utils/auth'
 import { toast } from '@/utils/toast'
-import { ORDER_STATUS_TEXT } from '@/utils/const'
+import { ORDER_STATUS_TEXT, INBOUND_TYPE_OPTIONS } from '@/utils/const'
 import WmsPager from '@/components/WmsPager.vue'
 import WmsDialog from '@/components/WmsDialog.vue'
 import useCrud from '@/composables/useCrud'
@@ -114,16 +104,15 @@ import useCrud from '@/composables/useCrud'
 const { list, total, query, load, search, onPage } = useCrud(inboundApi)
 const keyword = query.keyword
 
-const suppliers = ref([])
+const inTypes = INBOUND_TYPE_OPTIONS
 const goods = ref([])
-const inTypes = ref([])
 const saving = ref(false)
 const formVisible = ref(false)
 const detailVisible = ref(false)
 const detail = reactive({ orderNo: '', status: 0, items: [] })
 
 const form = reactive({
-  supplierId: 0, inType: '1', remark: '',
+  inType: '1', remark: '',
   items: [{ goodsId: 0, inQty: 1, unitPrice: 0 }]
 })
 
@@ -134,13 +123,11 @@ const totalAmt = computed(() =>
 
 onMounted(async () => {
   load()
-  try { suppliers.value = (await supplierApi.all()) || [] } catch (e) { suppliers.value = [] }
   try { goods.value = (await goodsApi.list({ pageNum: 1, pageSize: 200 })).list || [] } catch (e) { goods.value = [] }
-  try { inTypes.value = (await dictApi.items('inbound_type')) || [] } catch (e) { inTypes.value = [] }
 })
 
 function typeText(v) {
-  const t = inTypes.value.find((x) => x.itemValue === v)
+  const t = inTypes.find((x) => x.itemValue === v)
   return t ? t.itemText : v || '-'
 }
 function statusText(s) {
@@ -151,7 +138,6 @@ function statusClass(s) {
 }
 
 function openAdd() {
-  form.supplierId = 0
   form.inType = '1'
   form.remark = ''
   form.items = [{ goodsId: 0, inQty: 1, unitPrice: 0 }]
@@ -168,12 +154,8 @@ async function save() {
   saving.value = true
   try {
     await inboundApi.add({
-      supplierId: form.supplierId,
       inType: form.inType,
       remark: form.remark,
-      totalQty: totalQty.value,
-      totalAmt: totalAmt.value,
-      createBy: (getUser() || {}).username,
       items: valid
     })
     toast('入库单已创建（待审核）', 'success')
@@ -193,12 +175,12 @@ async function openDetail(row) {
     const data = await inboundApi.get(row.id)
     Object.assign(detail, data)
   } catch (e) {
-    // 后端未实现 detail 时只显示表头
+    // ignore
   }
 }
 
 async function audit(row) {
-  if (!confirm(`确认审核入库单 ${row.orderNo}？审核后将写入库存。`)) return
+  if (!confirm(`确认审核入库单 ${row.orderNo}？审核后库存会增加。`)) return
   try {
     await inboundApi.audit(row.id)
     toast('审核成功，库存已更新', 'success')

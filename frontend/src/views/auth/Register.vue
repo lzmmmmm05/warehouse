@@ -3,7 +3,7 @@
     <div class="wms-login-card">
       <div class="wms-login-head">
         <h1>注册账号</h1>
-        <p>默认角色：仓库管理员（keeper）</p>
+        <p>注册后即可登录使用全部功能</p>
       </div>
 
       <form @submit.prevent="submit">

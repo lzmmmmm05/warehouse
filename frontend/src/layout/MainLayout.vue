@@ -13,16 +13,16 @@
         <router-link to="/" class="wms-nav-item" active-class="active" exact-active-class="active">
           首页
         </router-link>
-        <div v-for="group in groups" :key="group.id" class="wms-nav-group">
-          <div class="wms-nav-group-title">{{ group.menuName }}</div>
+        <div v-for="group in navGroups" :key="group.title" class="wms-nav-group">
+          <div class="wms-nav-group-title">{{ group.title }}</div>
           <router-link
-            v-for="item in group.children"
-            :key="item.id"
+            v-for="item in group.items"
+            :key="item.path"
             :to="item.path"
             class="wms-nav-item"
             active-class="active"
           >
-            {{ item.menuName }}
+            {{ item.name }}
           </router-link>
         </div>
       </nav>
@@ -35,7 +35,6 @@
           <router-link to="/profile" class="wms-user-name" title="个人中心">
             {{ user.realName || user.username }}
           </router-link>
-          <span class="wms-user-roles">{{ roleText }}</span>
           <button class="wms-btn wms-btn-plain" @click="logout">退出</button>
         </div>
       </header>
@@ -51,29 +50,23 @@
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getUser, clearUser } from '@/utils/auth'
-import { ROLE_TEXT } from '@/utils/const'
 import authApi from '@/api/auth'
 
 const route = useRoute()
 const router = useRouter()
-const user = getUser() || { username: '', perms: [], menus: [], roleCodes: [] }
+const user = getUser() || { username: '' }
 
-/** 后端登录返回的 menus（M 目录 + C 菜单），按 parentId 组装侧边栏 */
-const groups = computed(() => {
-  const menus = Array.isArray(user.menus) ? user.menus : []
-  const dirs = menus.filter((m) => m.menuType === 'M')
-  return dirs.map((d) => ({
-    id: d.id,
-    menuName: d.menuName,
-    children: menus
-      .filter((m) => m.menuType === 'C' && m.parentId === d.id)
-      .sort((a, b) => a.sort - b.sort)
-  }))
-})
-
-const roleText = computed(() =>
-  (user.roleCodes || []).map((c) => ROLE_TEXT[c] || c).join(' / ')
-)
+const navGroups = [
+  { title: '基础资料', items: [{ path: '/goods', name: '商品信息' }] },
+  {
+    title: '出入库业务',
+    items: [
+      { path: '/inbound', name: '入库单管理' },
+      { path: '/outbound', name: '出库单管理' }
+    ]
+  },
+  { title: '库存管理', items: [{ path: '/inventory', name: '库存查询' }] }
+]
 
 const pageTitle = computed(() => route.meta.title || route.name || '')
 

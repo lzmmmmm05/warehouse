@@ -6,11 +6,13 @@ import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -242,6 +244,61 @@ public final class JsonUtil {
             }
         }
         return map;
+    }
+
+    // ---------------------------------------------------------------- 数组解析（用于单据明细 items）
+
+    /**
+     * 解析「扁平对象数组」：[{...},{...}] → List&lt;Map&gt;，每个元素交给 {@link #parseObject(String)}。
+     * 元素内部只支持基本类型字段（本项目的 items 够用）。
+     */
+    public static List<Map<String, Object>> parseArray(String json) {
+        List<Map<String, Object>> list = new ArrayList<>();
+        if (json == null) {
+            return list;
+        }
+        String s = json.trim();
+        if (s.isEmpty() || s.charAt(0) != '[') {
+            return list;
+        }
+        int i = 1;
+        int n = s.length();
+        while (i < n) {
+            while (i < n && (Character.isWhitespace(s.charAt(i)) || s.charAt(i) == ',')) {
+                i++;
+            }
+            if (i >= n || s.charAt(i) == ']') {
+                break;
+            }
+            if (s.charAt(i) != '{') {
+                while (i < n && s.charAt(i) != ',' && s.charAt(i) != ']') {
+                    i++;
+                }
+                continue;
+            }
+            int depth = 0;
+            int start = i;
+            boolean inStr = false;
+            while (i < n) {
+                char ch = s.charAt(i);
+                if (ch == '"' && (i == 0 || s.charAt(i - 1) != '\\')) {
+                    inStr = !inStr;
+                } else if (!inStr) {
+                    if (ch == '{') {
+                        depth++;
+                    } else if (ch == '}') {
+                        depth--;
+                        if (depth == 0) {
+                            i++;
+                            break;
+                        }
+                    }
+                }
+                i++;
+            }
+            list.add(parseObject(s.substring(start, i)));
+        }
+        return list;
     }
 
     private static int readString(String s, int i, StringBuilder out) {

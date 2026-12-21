@@ -6,8 +6,7 @@ import com.tianshi.entity.Goods;
 /** 商品信息 */
 public interface GoodsService {
 
-    PageResult<Goods> page(String keyword, Long categoryId, Long supplierId, Integer status,
-                           int pageNum, int pageSize);
+    PageResult<Goods> page(String keyword, int pageNum, int pageSize);
 
     Goods getById(Long id);
 

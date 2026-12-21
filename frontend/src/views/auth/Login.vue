@@ -25,7 +25,7 @@
 
       <div class="wms-login-foot">
         <router-link to="/register">注册新账号</router-link>
-        <span>测试账号：admin / keeper / buyer / seller，密码 123456</span>
+        <span>测试账号：admin，密码 123456</span>
       </div>
     </div>
   </div>

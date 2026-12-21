@@ -16,8 +16,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * 个人中心 /api/profile/*：info update password
- * 登录即可访问，无需权限码（PermissionFilter 白名单里放行）。
+ * 个人中心 /api/profile/*：info update password（登录即可访问）
  */
 @WebServlet("/api/profile/*")
 public class ProfileServlet extends BaseServlet {
@@ -46,8 +45,6 @@ public class ProfileServlet extends BaseServlet {
         data.put("username", user.getUsername());
         data.put("realName", user.getRealName());
         data.put("phone", user.getPhone());
-        data.put("roleCodes", SessionUtil.currentRoles(req));
-        data.put("perms", SessionUtil.currentPerms(req));
         return Result.ok(data);
     }
 

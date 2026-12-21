@@ -6,6 +6,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.math.BigDecimal;
 import java.util.Map;
 
 /**
@@ -191,6 +192,48 @@ public abstract class BaseServlet extends BaseHttpServlet {
             }
         }
         return sb.toString();
+    }
+
+    // ------------------------------------------------------------ JSON 数组 / 金额助手
+
+    /** 读取 JSON 请求体中的对象数组，如 items:[{goodsId:1,inQty:2}] */
+    protected java.util.List<java.util.Map<String, Object>> jsonList(HttpServletRequest req, String name) {
+        return JsonUtil.parseArray(param(req, name));
+    }
+
+    /** 金额/数量入参统一按字符串转 BigDecimal，格式不对给中文提示 */
+    protected BigDecimal decimalParam(HttpServletRequest req, String name, String defaultValue) {
+        try {
+            return new BigDecimal(param(req, name, defaultValue));
+        } catch (NumberFormatException e) {
+            throw new BizException(Code.BAD_REQUEST, name + " 格式不正确");
+        }
+    }
+
+    /** 从数组元素 Map 中取金额字段 */
+    protected static BigDecimal mapDecimal(java.util.Map<String, Object> map, String key, String label) {
+        Object v = map.get(key);
+        if (v == null || String.valueOf(v).trim().isEmpty()) {
+            return BigDecimal.ZERO;
+        }
+        try {
+            return new BigDecimal(String.valueOf(v).trim());
+        } catch (NumberFormatException e) {
+            throw new BizException(Code.BAD_REQUEST, label + " 格式不正确");
+        }
+    }
+
+    /** 从数组元素 Map 中取 Long 字段 */
+    protected static Long mapLong(java.util.Map<String, Object> map, String key, String label) {
+        Object v = map.get(key);
+        if (v == null || String.valueOf(v).trim().isEmpty()) {
+            throw new BizException(Code.BAD_REQUEST, label + "不能为空");
+        }
+        try {
+            return Long.parseLong(String.valueOf(v).trim());
+        } catch (NumberFormatException e) {
+            throw new BizException(Code.BAD_REQUEST, label + " 格式不正确");
+        }
     }
 
     // ------------------------------------------------------------ 输出

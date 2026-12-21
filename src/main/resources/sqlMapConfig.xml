@@ -29,14 +29,10 @@
     <!-- 各业务模块的 Mapper XML 放入 mappers/ 后在这里注册 -->
     <mappers>
         <mapper resource="mappers/UserMapper.xml"/>
-        <mapper resource="mappers/UserRoleMapper.xml"/>
-        <mapper resource="mappers/RoleMapper.xml"/>
-        <mapper resource="mappers/MenuMapper.xml"/>
-        <mapper resource="mappers/DictTypeMapper.xml"/>
-        <mapper resource="mappers/DictItemMapper.xml"/>
         <mapper resource="mappers/OperLogMapper.xml"/>
-        <mapper resource="mappers/CategoryMapper.xml"/>
-        <mapper resource="mappers/SupplierMapper.xml"/>
         <mapper resource="mappers/GoodsMapper.xml"/>
+        <mapper resource="mappers/InboundOrderMapper.xml"/>
+        <mapper resource="mappers/OutboundOrderMapper.xml"/>
+        <mapper resource="mappers/InventoryMapper.xml"/>
     </mappers>
 </configuration>

@@ -2,7 +2,7 @@
   <div class="wms-page">
     <div class="wms-card">
       <h2>个人中心</h2>
-      <p class="wms-muted">账号：{{ info.username }} ／ 角色：{{ roleText }}</p>
+      <p class="wms-muted">账号：{{ info.username }}</p>
 
       <h3 style="margin-top: 16px">基本资料</h3>
       <div class="wms-form-grid">
@@ -30,21 +30,18 @@
 </template>
 
 <script setup>
-import { onMounted, reactive, ref, computed } from 'vue'
+import { onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import profileApi from '@/api/profile'
 import { getUser, setUser, clearUser } from '@/utils/auth'
-import { ROLE_TEXT } from '@/utils/const'
 import { toast } from '@/utils/toast'
 
 const router = useRouter()
-const info = reactive({ username: '', realName: '', phone: '', roleCodes: [], perms: [] })
+const info = reactive({ username: '', realName: '', phone: '' })
 const form = reactive({ realName: '', phone: '' })
 const pwd = reactive({ oldPassword: '', newPassword: '', confirm: '' })
 const savingInfo = ref(false)
 const savingPwd = ref(false)
-
-const roleText = computed(() => (info.roleCodes || []).map((c) => ROLE_TEXT[c] || c).join(' / '))
 
 onMounted(async () => {
   try {

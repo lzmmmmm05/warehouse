@@ -2,30 +2,16 @@
   <div class="wms-page">
     <div class="wms-card">
       <h2>欢迎，{{ user.realName || user.username }}</h2>
-      <p class="wms-muted">当前角色：{{ roleText }}</p>
-
-      <div class="wms-stat-row">
-        <div class="wms-stat">
-          <strong>{{ (user.perms || []).length }}</strong>
-          <span>权限点</span>
-        </div>
-        <div class="wms-stat">
-          <strong>{{ menuCount }}</strong>
-          <span>可见菜单</span>
-        </div>
-        <div class="wms-stat">
-          <strong>{{ (user.roleCodes || []).length }}</strong>
-          <span>角色数</span>
-        </div>
-      </div>
+      <p class="wms-muted">仓库管理系统（精简版）</p>
     </div>
 
     <div class="wms-card">
-      <h3>快速开始</h3>
+      <h3>功能说明</h3>
       <ul class="wms-list">
-        <li>左侧菜单按登录时后端返回的权限树动态生成（`menu` 表 + `role_menu`）。</li>
-        <li>按钮按权限码显隐：<code>v-if="hasPerm('goods:add')"</code>，后端 `PermissionFilter` 同样校验。</li>
-        <li>接口统一走 <code>src/api/*.js</code>，返回 `{code,msg,data}`，拦截器已统一处理 401/403。</li>
+        <li><strong>商品信息</strong>：维护商品编号、名称、规格、单位、单价、安全库存。</li>
+        <li><strong>入库单管理</strong>：新建入库单并审核，审核通过后计入库存。</li>
+        <li><strong>出库单管理</strong>：新建出库单并审核，审核前会校验库存是否足够。</li>
+        <li><strong>库存查询</strong>：库存数量按已审核的入库单和出库单实时汇总。</li>
       </ul>
     </div>
 
@@ -35,7 +21,7 @@
         <tbody>
           <tr><th>后端</th><td>http://localhost:8090/warehouse（Tomcat 9）</td></tr>
           <tr><th>前端</th><td>http://localhost:5173（Vite，/api 已代理）</td></tr>
-          <tr><th>数据库</th><td>MySQL 8.0.29 : 3307 / warehouse</td></tr>
+          <tr><th>数据库</th><td>MySQL / warehouse（7 张表）</td></tr>
         </tbody>
       </table>
     </div>
@@ -43,11 +29,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
 import { getUser } from '@/utils/auth'
-import { ROLE_TEXT } from '@/utils/const'
 
-const user = getUser() || { username: '', perms: [], roleCodes: [], menus: [] }
-const roleText = (user.roleCodes || []).map((c) => ROLE_TEXT[c] || c).join(' / ')
-const menuCount = (user.menus || []).filter((m) => m.menuType === 'C').length
+const user = getUser() || { username: '', realName: '' }
 </script>

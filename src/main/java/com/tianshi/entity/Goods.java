@@ -15,13 +15,11 @@ public class Goods implements Serializable {
     private Long id;
     private String goodsNo;
     private String goodsName;
-    private Long categoryId;
     private String spec;
-    /** 字典 goods_unit */
+    /** 单位：1件 2箱 3千克 4米 */
     private String unit;
     private BigDecimal unitPrice;
     private BigDecimal safetyQty;
-    private Long supplierId;
     /** 商品图片相对路径，如 /upload/goods/xxx.png */
     private String imageUrl;
     /** 1 启用 0 停用 */

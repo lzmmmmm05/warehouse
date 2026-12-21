@@ -17,8 +17,7 @@ import java.io.IOException;
 import java.io.PrintWriter;
 
 /**
- * 登录拦截：白名单放行，其余 /api/** 必须已登录，否则 401。
- * 白名单：/api/auth/**、/login 页面类资源、静态资源、OPTIONS 预检。
+ * 登录拦截：/api/auth/** 白名单放行，其余 /api/** 必须已登录，否则 401。
  */
 public class LoginFilter implements Filter {
 
@@ -39,7 +38,7 @@ public class LoginFilter implements Filter {
         }
 
         String path = path(req);
-        if (isWhiteList(path)) {
+        if (path.startsWith("/api/auth/")) {
             chain.doFilter(req, resp);
             return;
         }
@@ -59,18 +58,6 @@ public class LoginFilter implements Filter {
         String uri = req.getRequestURI();
         String ctx = req.getContextPath();
         return ctx != null && uri.startsWith(ctx) ? uri.substring(ctx.length()) : uri;
-    }
-
-    private boolean isWhiteList(String path) {
-        return path.startsWith("/api/auth/")
-                || path.startsWith("/static/")
-                || path.equals("/")
-                || path.equals("/index.html")
-                || path.endsWith(".css")
-                || path.endsWith(".js")
-                || path.endsWith(".png")
-                || path.endsWith(".jpg")
-                || path.endsWith(".ico");
     }
 
     private void write(HttpServletResponse resp, Result result) throws IOException {

@@ -4,7 +4,6 @@ import lombok.Data;
 
 import java.io.Serializable;
 import java.util.Date;
-import java.util.List;
 
 /** 表 user */
 @Data
@@ -24,7 +23,4 @@ public class User implements Serializable {
     private Integer deleted;
     private Date createTime;
     private Date updateTime;
-
-    /** 非数据库字段：该用户拥有的角色 id（分配角色弹窗回显用） */
-    private List<Long> roleIds;
 }
