@@ -132,3 +132,26 @@ warehouse/
 - 每次开工前先 `Pull`，改完先本地跑通再加、提交、推送；提交信息写清楚模块，例如：`入库单: 新增入库单分页查询`。
 - 公共文件（`pom.xml`、`sqlMapConfig.xml`、路由、`web.xml`）多人都会改，改之前先在群里说一声；需要新依赖/换版本由一人统一改，避免冲突。
 - 发生冲突不要直接覆盖别人的代码，保留双方改动并在一起验证。
+
+---
+
+## 八、公共层现状（组员必读）
+
+公共层已经写完，**组员不需要再动这些文件**，直接照模板写自己的模块即可：
+
+| 文档 | 内容 |
+|---|---|
+| `docs/命名规范.md` | 表/列/URL/权限码/字典/前端文件命名，以及与本项目历史的差异说明 |
+| `docs/组员接入指南.md` | 5 个文件模板（entity/dao/xml/service/servlet）+ 事务 / 单据号 / 库存扣减 / 上传 / 日志的用法 |
+
+已就绪的公共能力：
+
+- 后端：`Result` `Code` `BizException` `PageResult` `SessionUtil` `BaseServlet` `MybatisUtil` `PasswordUtil` `JsonUtil` `OrderNoUtil` `LogUtil` `TransactionUtil` `UploadUtil` + 三个过滤器（编码/登录/权限）
+- 前端：`src/api/request.js`（拦截器 + 401 跳登录）、12 个模块 api 文件、`WmsDialog` `WmsPager`、`useCrud`、路由守卫、动态侧边栏、12 个页面骨架
+- 数据库：`sql/01_schema.sql`（17 张表）、`02_init_data.sql`（4 角色 / 4 账号 / 60 条菜单权限 / 6 类字典）、`03_demo_data.sql`
+- 接口（后端已实现）：`/api/auth/login|register|logout`、`/api/user/current|list`、`/api/dict/items`
+
+开发时注意两点坑：
+
+1. 前端 `/api` 代理必须带 `cookiePathRewrite: '/'`（后端 Cookie 的 Path 是 `/warehouse`，不改写会导致登录后立刻 401 回登录页）；
+2. 前端页面全部走 `src/api/*.js`，不要在组件里写 `axios` 或 `http://localhost:8090`。

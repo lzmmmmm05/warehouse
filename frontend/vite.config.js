@@ -21,6 +21,12 @@ export default defineConfig({
         changeOrigin: true,
         cookiePathRewrite: '/',
         rewrite: (path) => '/warehouse' + path
+      },
+      // 商品图片等上传文件（UploadUtil 存到 webapp/upload/），开发环境同样要代理
+      '/upload': {
+        target: 'http://localhost:8090',
+        changeOrigin: true,
+        rewrite: (path) => '/warehouse' + path
       }
     }
   }
