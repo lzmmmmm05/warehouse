@@ -3,5 +3,46 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
          version="4.0">
+
     <display-name>warehouse</display-name>
+
+    <!-- 1. 编码过滤器：必须第一个生效 -->
+    <filter>
+        <filter-name>encodingFilter</filter-name>
+        <filter-class>com.tianshi.filter.EncodingFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>encodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- 2. 登录拦截：/api/** 未登录返回 401 -->
+    <filter>
+        <filter-name>loginFilter</filter-name>
+        <filter-class>com.tianshi.filter.LoginFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>loginFilter</filter-name>
+        <url-pattern>/api/*</url-pattern>
+    </filter-mapping>
+
+    <!-- 3. 权限拦截：URL 模块+动作 → 权限码，不匹配返回 403 -->
+    <filter>
+        <filter-name>permissionFilter</filter-name>
+        <filter-class>com.tianshi.filter.PermissionFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>permissionFilter</filter-name>
+        <url-pattern>/api/*</url-pattern>
+    </filter-mapping>
+
+    <session-config>
+        <!-- 单位：分钟 -->
+        <session-timeout>60</session-timeout>
+    </session-config>
+
+    <welcome-file-list>
+        <welcome-file>index.html</welcome-file>
+    </welcome-file-list>
+
 </web-app>

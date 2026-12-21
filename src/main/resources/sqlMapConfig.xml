@@ -3,12 +3,15 @@
         PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-config.dtd">
 <configuration>
-    <!-- 引入 db.properties 数据库配置 -->
+    <!-- 引入 db.properties 数据库配置（本机文件，不提交） -->
     <properties resource="db.properties"/>
 
     <settings>
         <!-- 使用 Log4j 输出 SQL 日志，配合 log4j.properties -->
         <setting name="logImpl" value="LOG4J"/>
+        <!-- 列名 unit_price → 属性 unitPrice -->
+        <setting name="mapUnderscoreToCamelCase" value="true"/>
+        <setting name="callSettersOnNulls" value="true"/>
     </settings>
 
     <environments default="development">
@@ -25,5 +28,10 @@
 
     <!-- 各业务模块的 Mapper XML 放入 mappers/ 后在这里注册 -->
     <mappers>
+        <mapper resource="mappers/UserMapper.xml"/>
+        <mapper resource="mappers/RoleMapper.xml"/>
+        <mapper resource="mappers/MenuMapper.xml"/>
+        <mapper resource="mappers/DictItemMapper.xml"/>
+        <mapper resource="mappers/OperLogMapper.xml"/>
     </mappers>
 </configuration>
