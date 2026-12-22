@@ -17,8 +17,8 @@ INSERT INTO goods (id, goods_no, goods_name, spec, unit, unit_price, safety_qty,
 
 -- 入库单（均已生效）
 INSERT INTO inbound_order (id, order_no, in_type, total_qty, total_amt, status, remark, create_by, create_time, audit_by, audit_time) VALUES
-(1, 'RK202612210001', '1', 120.00, 10370.00, 2, '首批采购入库', 'admin', '2026-12-21 09:40:00', 'admin', '2026-12-21 10:00:00'),
-(2, 'RK202612210002', '1', 500.00, 11250.00, 2, '演示采购入库', 'admin', '2026-12-21 09:45:00', NULL, NULL);
+(1, 'RK202612210001', '1', 120.00, 10370.00, 2, '首批采购入库', 'test', '2026-12-21 09:40:00', 'test', '2026-12-21 10:00:00'),
+(2, 'RK202612210002', '1', 500.00, 11250.00, 2, '演示采购入库', 'test', '2026-12-21 09:45:00', NULL, NULL);
 
 INSERT INTO inbound_order_item (order_id, goods_id, in_qty, unit_price, total_amt, remark) VALUES
 (1, 1, 100.00,  59.90, 5990.00, NULL),
@@ -27,7 +27,7 @@ INSERT INTO inbound_order_item (order_id, goods_id, in_qty, unit_price, total_am
 
 -- 出库单
 INSERT INTO outbound_order (id, order_no, customer_name, out_type, total_qty, total_amt, status, remark, create_by, create_time, audit_by, audit_time) VALUES
-(1, 'CK202612210001', '天津天狮学院信息与人工智能学院', '1', 5.00, 299.50, 2, '实训室领用', 'admin', '2026-12-21 10:30:00', 'admin', '2026-12-21 11:00:00');
+(1, 'CK202612210001', '天津天狮学院信息与人工智能学院', '1', 5.00, 299.50, 2, '实训室领用', 'test', '2026-12-21 10:30:00', 'test', '2026-12-21 11:00:00');
 
 INSERT INTO outbound_order_item (order_id, goods_id, out_qty, unit_price, total_amt, remark) VALUES
 (1, 1, 5.00, 59.90, 299.50, NULL);

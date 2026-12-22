@@ -1,8 +1,6 @@
 package com.tianshi.common;
 
-/**
- * 统一返回码。与 docs/命名规范.md §2.3 一致。
- */
+/** 统一返回码 */
 public final class Code {
 
     public static final int OK = 200;
@@ -16,8 +14,6 @@ public final class Code {
     public static final int DUP_USERNAME = 1001;
     /** 用户名或密码错误 */
     public static final int BAD_CREDENTIALS = 1002;
-    /** 账号被禁用 */
-    public static final int USER_DISABLED = 1003;
     /** 库存不足 */
     public static final int STOCK_NOT_ENOUGH = 1004;
     /** 单据状态不允许该操作 */

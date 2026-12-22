@@ -31,16 +31,10 @@
         </where>
     </sql>
 
-    <select id="countByKeyword" resultType="long">
-        SELECT COUNT(*) FROM goods g
-        <include refid="pageWhere"/>
-    </select>
-
-    <select id="selectPage" resultType="com.tianshi.entity.vo.InventoryView">
+    <select id="selectList" resultType="com.tianshi.entity.vo.InventoryView">
         <include refid="stockSelect"/>
         <include refid="pageWhere"/>
         ORDER BY g.id
-        LIMIT #{offset}, #{limit}
     </select>
 
     <select id="selectStockQty" resultType="java.math.BigDecimal">

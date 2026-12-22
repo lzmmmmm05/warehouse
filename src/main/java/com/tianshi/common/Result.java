@@ -1,8 +1,5 @@
 package com.tianshi.common;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
 /**
  * 统一响应结构：{ "code": 200, "msg": "ok", "data": ... }
  */
@@ -39,16 +36,6 @@ public class Result {
 
     public static Result fail(String msg) {
         return new Result(Code.BAD_REQUEST, msg, null);
-    }
-
-    /** 分页结构：{ total, pageNum, pageSize, list } */
-    public static Result page(long total, int pageNum, int pageSize, Object list) {
-        Map<String, Object> data = new LinkedHashMap<>();
-        data.put("total", total);
-        data.put("pageNum", pageNum);
-        data.put("pageSize", pageSize);
-        data.put("list", list);
-        return new Result(Code.OK, "ok", data);
     }
 
     public int getCode() {

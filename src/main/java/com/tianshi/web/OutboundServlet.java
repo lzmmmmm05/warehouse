@@ -31,7 +31,7 @@ public class OutboundServlet extends BaseServlet {
     protected Object handle(String action, HttpServletRequest req) {
         switch (action) {
             case "list":
-                return Result.ok(outboundService.page(param(req, "keyword"), pageNum(req), pageSize(req)));
+                return Result.ok(outboundService.list(param(req, "keyword")));
             case "get":
                 return Result.ok(outboundService.getById(requiredId(req)));
             case "add":

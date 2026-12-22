@@ -10,11 +10,7 @@ public interface GoodsDao {
 
     Goods selectById(@Param("id") Long id);
 
-    long countByKeyword(@Param("keyword") String keyword);
-
-    List<Goods> selectPage(@Param("keyword") String keyword,
-                           @Param("offset") int offset,
-                           @Param("limit") int limit);
+    List<Goods> selectList(@Param("keyword") String keyword);
 
     /** 商品编号是否重复；修改时用 excludeId 排除自己 */
     int countByGoodsNo(@Param("goodsNo") String goodsNo, @Param("excludeId") Long excludeId);

@@ -9,7 +9,7 @@
       <form @submit.prevent="submit">
         <label class="wms-field">
           <span>用户名</span>
-          <input v-model.trim="form.username" autocomplete="username" placeholder="admin" />
+          <input v-model.trim="form.username" autocomplete="username" placeholder="test" />
         </label>
         <label class="wms-field">
           <span>密码</span>
@@ -25,7 +25,7 @@
 
       <div class="wms-login-foot">
         <router-link to="/register">注册新账号</router-link>
-        <span>测试账号：admin，密码 123456</span>
+        <span>测试账号：test，密码 123456</span>
       </div>
     </div>
   </div>
@@ -40,7 +40,7 @@ import { setUser } from '@/utils/auth'
 const router = useRouter()
 const loading = ref(false)
 const error = ref('')
-const form = reactive({ username: 'admin', password: '123456' })
+const form = reactive({ username: 'test', password: '123456' })
 
 async function submit() {
   error.value = ''

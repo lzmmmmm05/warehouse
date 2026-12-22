@@ -1,5 +1,3 @@
-export const PAGE_SIZE = 10
-
 export const UNIT_OPTIONS = [
   { itemValue: '1', itemText: '件' },
   { itemValue: '2', itemText: '箱' },

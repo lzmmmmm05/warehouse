@@ -16,16 +16,10 @@
         </where>
     </sql>
 
-    <select id="countByKeyword" resultType="long">
-        SELECT COUNT(*) FROM inbound_order
-        <include refid="pageWhere"/>
-    </select>
-
-    <select id="selectPage" resultType="com.tianshi.entity.InboundOrder">
+    <select id="selectList" resultType="com.tianshi.entity.InboundOrder">
         SELECT <include refid="cols"/> FROM inbound_order
         <include refid="pageWhere"/>
         ORDER BY id DESC
-        LIMIT #{offset}, #{limit}
     </select>
 
     <select id="selectById" resultType="com.tianshi.entity.InboundOrder">

@@ -24,7 +24,7 @@ warehouse/
 ├── pom.xml
 ├── sql/                             # 01_schema.sql / 02_init_data.sql / 03_demo_data.sql
 ├── src/main/java/com/tianshi/
-│   ├── common/                      # Result, Code, BizException, PageResult, SessionUtil, BaseServlet
+│   ├── common/                      # Result, Code, BizException, SessionUtil, BaseServlet
 │   ├── filter/                      # EncodingFilter, LoginFilter
 │   ├── entity/                      # User, Goods, InboundOrder(+Item), OutboundOrder(+Item), OperLog, vo/InventoryView
 │   ├── dao/                         # UserDao, GoodsDao, InboundOrderDao, OutboundOrderDao, InventoryDao, OperLogDao
@@ -41,8 +41,8 @@ warehouse/
         ├── api/                     # request.js + auth / goods / inbound / outbound / inventory / profile
         ├── router/                  # 路由 + 登录守卫
         ├── layout/MainLayout.vue    # 侧边栏（静态菜单）+ 顶栏
-        ├── components/              # WmsDialog, WmsPager
-        ├── composables/useCrud.js   # 列表分页查询通用逻辑
+        ├── components/              # WmsDialog
+        ├── composables/useList.js   # 列表查询通用逻辑（不分页）
         ├── utils/                   # auth.js, const.js, env.js, toast.js
         └── views/                   # auth/Login,Register; basic/GoodsList; stock/InboundList,OutboundList; inventory/InventoryList; profile/Profile; Home
 ```
@@ -90,7 +90,7 @@ warehouse/
    npm install
    npm run dev
    ```
-   打开 `http://localhost:5173`，测试账号 **admin / 123456**（也可以点“注册新账号”自己注册）。
+   打开 `http://localhost:5173`，测试账号 **test / 123456**（也可以点“注册新账号”自己注册）。
 5. **单端口部署（演示用）**：
    ```bash
    cd frontend

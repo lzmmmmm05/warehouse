@@ -1,12 +1,13 @@
 package com.tianshi.service;
 
-import com.tianshi.common.PageResult;
 import com.tianshi.entity.OutboundOrder;
+
+import java.util.List;
 
 /** 出库单管理 */
 public interface OutboundService {
 
-    PageResult<OutboundOrder> page(String keyword, int pageNum, int pageSize);
+    List<OutboundOrder> list(String keyword);
 
     OutboundOrder getById(Long id);
 

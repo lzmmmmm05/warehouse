@@ -30,7 +30,6 @@
         </tbody>
       </table>
 
-      <WmsPager :total="total" :page-num="query.pageNum" :page-size="query.pageSize" @change="onPage" />
     </div>
   </div>
 </template>
@@ -39,11 +38,9 @@
 import { onMounted } from 'vue'
 import inventoryApi from '@/api/inventory'
 import { UNIT_OPTIONS } from '@/utils/const'
-import WmsPager from '@/components/WmsPager.vue'
-import useCrud from '@/composables/useCrud'
+import useList from '@/composables/useList'
 
-const { list, total, query, load, search, onPage } = useCrud(inventoryApi)
-const keyword = query.keyword
+const { list, keyword, load, search } = useList(inventoryApi)
 
 onMounted(load)
 

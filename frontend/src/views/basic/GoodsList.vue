@@ -42,7 +42,6 @@
         </tbody>
       </table>
 
-      <WmsPager :total="total" :page-num="query.pageNum" :page-size="query.pageSize" @change="onPage" />
     </div>
 
     <WmsDialog v-model="formVisible" :title="form.id ? '修改商品' : '新增商品'" width="600px" :loading="saving" @confirm="save">
@@ -75,12 +74,10 @@ import goodsApi from '@/api/goods'
 import { toast } from '@/utils/toast'
 import { assetUrl } from '@/utils/env'
 import { UNIT_OPTIONS } from '@/utils/const'
-import WmsPager from '@/components/WmsPager.vue'
 import WmsDialog from '@/components/WmsDialog.vue'
-import useCrud from '@/composables/useCrud'
+import useList from '@/composables/useList'
 
-const { list, total, query, load, search, onPage } = useCrud(goodsApi)
-const keyword = query.keyword
+const { list, keyword, load, search } = useList(goodsApi)
 
 const saving = ref(false)
 const formVisible = ref(false)

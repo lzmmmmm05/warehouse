@@ -10,7 +10,7 @@ public class OperLog {
 
     private Long id;
     private String username;
-    /** auth / user / role / goods / inbound ... */
+    /** auth / user / goods / inbound / outbound */
     private String module;
     /** 登录 / 注册 / 新增 / 修改 / 删除 */
     private String operation;

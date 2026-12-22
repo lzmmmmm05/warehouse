@@ -5,7 +5,7 @@
 | 文件 | 内容 |
 |---|---|
 | `01_schema.sql` | 建库 `warehouse` + 7 张表（user / goods / 入库单+明细 / 出库单+明细 / oper_log） |
-| `02_init_data.sql` | 1 个测试账号 `admin / 123456` |
+| `02_init_data.sql` | 1 个测试账号 `test / 123456` |
 | `03_demo_data.sql` | 5 个商品 + 2 张入库单 + 1 张出库单演示数据 |
 
 ## 导入

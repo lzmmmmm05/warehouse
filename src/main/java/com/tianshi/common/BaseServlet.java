@@ -107,59 +107,12 @@ public abstract class BaseServlet extends BaseHttpServlet {
         }
     }
 
-    // ------------------------------------------------------------ 分页（pageNum 从 1 开始，pageSize 上限 100）
-
-    protected int pageNum(HttpServletRequest req) {
-        return Math.max(intParam(req, "pageNum", 1), 1);
-    }
-
-    protected int pageSize(HttpServletRequest req) {
-        int size = intParam(req, "pageSize", 10);
-        return Math.min(Math.max(size, 1), 100);
-    }
-
-    protected int offset(int pageNum, int pageSize) {
-        return (pageNum - 1) * pageSize;
-    }
-
-    /** 常用：一页查询的 offset，配合 pageSize(req) 使用 */
-    protected int offset(HttpServletRequest req) {
-        return offset(pageNum(req), pageSize(req));
-    }
-
     protected Long requiredId(HttpServletRequest req) {
         long id = longParam(req, "id", -1L);
         if (id <= 0) {
             throw new BizException(Code.BAD_REQUEST, "缺少有效 id");
         }
         return id;
-    }
-
-    /**
-     * 读取 Long 数组参数，兼容三种写法：
-     * roleIds=1,2,3 ／ roleIds=[1,2,3] ／ JSON 体 "roleIds": [1,2,3]（JsonUtil 按原文返回）
-     */
-    protected java.util.List<Long> idList(HttpServletRequest req, String name) {
-        String raw = param(req, name);
-        java.util.List<Long> ids = new java.util.ArrayList<>();
-        if (raw == null) {
-            return ids;
-        }
-        raw = raw.trim().replaceAll("[\\[\\]\"\\s]", "");
-        if (raw.isEmpty()) {
-            return ids;
-        }
-        for (String s : raw.split(",")) {
-            if (s.isEmpty()) {
-                continue;
-            }
-            try {
-                ids.add(Long.parseLong(s));
-            } catch (NumberFormatException e) {
-                throw new BizException(Code.BAD_REQUEST, name + " 含非法 id：" + s);
-            }
-        }
-        return ids;
     }
 
     @SuppressWarnings("unchecked")
@@ -199,15 +152,6 @@ public abstract class BaseServlet extends BaseHttpServlet {
     /** 读取 JSON 请求体中的对象数组，如 items:[{goodsId:1,inQty:2}] */
     protected java.util.List<java.util.Map<String, Object>> jsonList(HttpServletRequest req, String name) {
         return JsonUtil.parseArray(param(req, name));
-    }
-
-    /** 金额/数量入参统一按字符串转 BigDecimal，格式不对给中文提示 */
-    protected BigDecimal decimalParam(HttpServletRequest req, String name, String defaultValue) {
-        try {
-            return new BigDecimal(param(req, name, defaultValue));
-        } catch (NumberFormatException e) {
-            throw new BizException(Code.BAD_REQUEST, name + " 格式不正确");
-        }
     }
 
     /** 从数组元素 Map 中取金额字段 */

@@ -3,7 +3,6 @@ package com.tianshi.web;
 import com.tianshi.common.BaseServlet;
 import com.tianshi.common.BizException;
 import com.tianshi.common.Code;
-import com.tianshi.common.PageResult;
 import com.tianshi.common.Result;
 import com.tianshi.entity.Goods;
 import com.tianshi.service.GoodsService;
@@ -47,9 +46,7 @@ public class GoodsServlet extends BaseServlet {
     }
 
     private Object list(HttpServletRequest req) {
-        PageResult<Goods> page = goodsService.page(
-                param(req, "keyword"), pageNum(req), pageSize(req));
-        return Result.ok(page);
+        return Result.ok(goodsService.list(param(req, "keyword")));
     }
 
     private Object add(HttpServletRequest req) {

@@ -25,8 +25,6 @@ CREATE TABLE `user` (
   salt        VARCHAR(32)  NOT NULL                COMMENT '每用户随机盐',
   real_name   VARCHAR(50)  DEFAULT NULL            COMMENT '真实姓名',
   phone       VARCHAR(20)  DEFAULT NULL            COMMENT '手机号',
-  status      TINYINT      NOT NULL DEFAULT 1      COMMENT '1启用 0禁用',
-  deleted     TINYINT      NOT NULL DEFAULT 0      COMMENT '0正常 1已删除',
   create_time DATETIME     DEFAULT NULL            COMMENT '创建时间',
   update_time DATETIME     DEFAULT NULL            COMMENT '更新时间',
   PRIMARY KEY (id),

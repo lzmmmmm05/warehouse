@@ -4,25 +4,25 @@
 <mapper namespace="com.tianshi.dao.UserDao">
 
     <sql id="cols">
-        id, username, password, salt, real_name, phone, status, deleted, create_time, update_time
+        id, username, password, salt, real_name, phone, create_time, update_time
     </sql>
 
     <select id="selectById" resultType="com.tianshi.entity.User">
-        SELECT <include refid="cols"/> FROM `user` WHERE id = #{id} AND deleted = 0
+        SELECT <include refid="cols"/> FROM `user` WHERE id = #{id}
     </select>
 
     <select id="selectByUsername" resultType="com.tianshi.entity.User">
-        SELECT <include refid="cols"/> FROM `user` WHERE username = #{username} AND deleted = 0
+        SELECT <include refid="cols"/> FROM `user` WHERE username = #{username}
     </select>
 
     <select id="countByUsername" resultType="int">
-        SELECT COUNT(*) FROM `user` WHERE username = #{username} AND deleted = 0
+        SELECT COUNT(*) FROM `user` WHERE username = #{username}
     </select>
 
     <insert id="insert" useGeneratedKeys="true" keyProperty="id">
-        INSERT INTO `user` (username, password, salt, real_name, phone, status, deleted, create_time, update_time)
+        INSERT INTO `user` (username, password, salt, real_name, phone, create_time, update_time)
         VALUES (#{username}, #{password}, #{salt}, #{realName}, #{phone},
-                #{status}, 0, #{createTime}, #{updateTime})
+                #{createTime}, #{updateTime})
     </insert>
 
     <update id="updateById">
@@ -32,12 +32,12 @@
             <if test="phone != null">phone = #{phone},</if>
             update_time = #{updateTime}
         </set>
-        WHERE id = #{id} AND deleted = 0
+        WHERE id = #{id}
     </update>
 
     <update id="updatePassword">
         UPDATE `user` SET password = #{password}, salt = #{salt}, update_time = #{updateTime}
-        WHERE id = #{id} AND deleted = 0
+        WHERE id = #{id}
     </update>
 
 </mapper>

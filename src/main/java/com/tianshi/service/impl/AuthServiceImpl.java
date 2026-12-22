@@ -22,9 +22,6 @@ public class AuthServiceImpl implements AuthService {
             if (user == null) {
                 throw new BizException(Code.BAD_CREDENTIALS, "用户名或密码错误");
             }
-            if (user.getStatus() == null || user.getStatus() != 1) {
-                throw new BizException(Code.USER_DISABLED, "账号已被禁用，请联系管理员");
-            }
             if (!PasswordUtil.matches(password, user.getSalt(), user.getPassword())) {
                 throw new BizException(Code.BAD_CREDENTIALS, "用户名或密码错误");
             }
@@ -61,8 +58,6 @@ public class AuthServiceImpl implements AuthService {
             user.setPassword(PasswordUtil.encrypt(password, salt));
             user.setRealName(realName);
             user.setPhone(phone);
-            user.setStatus(1);
-            user.setDeleted(0);
             user.setCreateTime(now);
             user.setUpdateTime(now);
             userDao.insert(user);

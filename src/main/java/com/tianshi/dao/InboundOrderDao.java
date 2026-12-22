@@ -9,11 +9,7 @@ import java.util.List;
 /** 入库单 + 明细 */
 public interface InboundOrderDao {
 
-    long countByKeyword(@Param("keyword") String keyword);
-
-    List<InboundOrder> selectPage(@Param("keyword") String keyword,
-                                  @Param("offset") int offset,
-                                  @Param("limit") int limit);
+    List<InboundOrder> selectList(@Param("keyword") String keyword);
 
     InboundOrder selectById(@Param("id") Long id);
 

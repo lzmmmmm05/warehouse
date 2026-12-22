@@ -30,7 +30,6 @@
         </tbody>
       </table>
 
-      <WmsPager :total="total" :page-num="query.pageNum" :page-size="query.pageSize" @change="onPage" />
     </div>
 
     <!-- 新建入库单 -->
@@ -93,12 +92,10 @@ import inboundApi from '@/api/inbound'
 import goodsApi from '@/api/goods'
 import { toast } from '@/utils/toast'
 import { INBOUND_TYPE_OPTIONS } from '@/utils/const'
-import WmsPager from '@/components/WmsPager.vue'
 import WmsDialog from '@/components/WmsDialog.vue'
-import useCrud from '@/composables/useCrud'
+import useList from '@/composables/useList'
 
-const { list, total, query, load, search, onPage } = useCrud(inboundApi)
-const keyword = query.keyword
+const { list, keyword, load, search } = useList(inboundApi)
 
 const inTypes = INBOUND_TYPE_OPTIONS
 const goods = ref([])
@@ -119,7 +116,7 @@ const totalAmt = computed(() =>
 
 onMounted(async () => {
   load()
-  try { goods.value = (await goodsApi.list({ pageNum: 1, pageSize: 200 })).list || [] } catch (e) { goods.value = [] }
+  try { goods.value = (await goodsApi.list()) || [] } catch (e) { goods.value = [] }
 })
 
 function typeText(v) {

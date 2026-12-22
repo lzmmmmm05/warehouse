@@ -2,7 +2,6 @@ package com.tianshi.service.impl;
 
 import com.tianshi.common.BizException;
 import com.tianshi.common.Code;
-import com.tianshi.common.PageResult;
 import com.tianshi.dao.GoodsDao;
 import com.tianshi.dao.InboundOrderDao;
 import com.tianshi.entity.InboundOrder;
@@ -15,26 +14,17 @@ import org.apache.ibatis.session.SqlSession;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 
-/** 入库单：分页、明细、新增（创建即生效）、删除 */
+/** 入库单：列表、明细、新增（创建即生效）、删除 */
 public class InboundServiceImpl implements InboundService {
 
-    private static final int MAX_PAGE_SIZE = 100;
-
     @Override
-    public PageResult<InboundOrder> page(String keyword, int pageNum, int pageSize) {
-        int num = Math.max(pageNum, 1);
-        int size = Math.min(Math.max(pageSize, 1), MAX_PAGE_SIZE);
+    public List<InboundOrder> list(String keyword) {
         String kw = keyword == null ? null : keyword.trim();
         try (SqlSession session = MybatisUtil.getSession()) {
-            InboundOrderDao dao = session.getMapper(InboundOrderDao.class);
-            long total = dao.countByKeyword(kw);
-            List<InboundOrder> list = total == 0 ? Collections.emptyList()
-                    : dao.selectPage(kw, (num - 1) * size, size);
-            return new PageResult<>(total, num, size, list);
+            return session.getMapper(InboundOrderDao.class).selectList(kw);
         }
     }
 

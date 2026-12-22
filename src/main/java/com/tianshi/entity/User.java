@@ -17,10 +17,6 @@ public class User implements Serializable {
     private String salt;
     private String realName;
     private String phone;
-    /** 1 启用 0 禁用 */
-    private Integer status;
-    /** 0 正常 1 已删除 */
-    private Integer deleted;
     private Date createTime;
     private Date updateTime;
 }

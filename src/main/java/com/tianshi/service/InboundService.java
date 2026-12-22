@@ -1,12 +1,13 @@
 package com.tianshi.service;
 
-import com.tianshi.common.PageResult;
 import com.tianshi.entity.InboundOrder;
+
+import java.util.List;
 
 /** 入库单管理 */
 public interface InboundService {
 
-    PageResult<InboundOrder> page(String keyword, int pageNum, int pageSize);
+    List<InboundOrder> list(String keyword);
 
     InboundOrder getById(Long id);
 

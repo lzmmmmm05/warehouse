@@ -8,29 +8,19 @@
         image_url, status, remark, create_time, update_time
     </sql>
 
-    <sql id="pageWhere">
+    <select id="selectById" resultType="com.tianshi.entity.Goods">
+        SELECT <include refid="cols"/> FROM goods WHERE id = #{id}
+    </select>
+
+    <select id="selectList" resultType="com.tianshi.entity.Goods">
+        SELECT <include refid="cols"/> FROM goods
         <where>
             <if test="keyword != null and keyword != ''">
                 AND (goods_no LIKE CONCAT('%', #{keyword}, '%')
                      OR goods_name LIKE CONCAT('%', #{keyword}, '%'))
             </if>
         </where>
-    </sql>
-
-    <select id="selectById" resultType="com.tianshi.entity.Goods">
-        SELECT <include refid="cols"/> FROM goods WHERE id = #{id}
-    </select>
-
-    <select id="countByKeyword" resultType="long">
-        SELECT COUNT(*) FROM goods
-        <include refid="pageWhere"/>
-    </select>
-
-    <select id="selectPage" resultType="com.tianshi.entity.Goods">
-        SELECT <include refid="cols"/> FROM goods
-        <include refid="pageWhere"/>
         ORDER BY id DESC
-        LIMIT #{offset}, #{limit}
     </select>
 
     <select id="countByGoodsNo" resultType="int">

@@ -31,7 +31,6 @@
         </tbody>
       </table>
 
-      <WmsPager :total="total" :page-num="query.pageNum" :page-size="query.pageSize" @change="onPage" />
     </div>
 
     <WmsDialog v-model="formVisible" title="新建出库单" width="680px" :loading="saving" @confirm="save">
@@ -93,12 +92,10 @@ import outboundApi from '@/api/outbound'
 import goodsApi from '@/api/goods'
 import { toast } from '@/utils/toast'
 import { OUTBOUND_TYPE_OPTIONS } from '@/utils/const'
-import WmsPager from '@/components/WmsPager.vue'
 import WmsDialog from '@/components/WmsDialog.vue'
-import useCrud from '@/composables/useCrud'
+import useList from '@/composables/useList'
 
-const { list, total, query, load, search, onPage } = useCrud(outboundApi)
-const keyword = query.keyword
+const { list, keyword, load, search } = useList(outboundApi)
 
 const outTypes = OUTBOUND_TYPE_OPTIONS
 const goods = ref([])
@@ -119,7 +116,7 @@ const totalAmt = computed(() =>
 
 onMounted(async () => {
   load()
-  try { goods.value = (await goodsApi.list({ pageNum: 1, pageSize: 200 })).list || [] } catch (e) { goods.value = [] }
+  try { goods.value = (await goodsApi.list()) || [] } catch (e) { goods.value = [] }
 })
 
 function typeText(v) {

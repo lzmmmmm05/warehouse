@@ -2,7 +2,6 @@ package com.tianshi.service.impl;
 
 import com.tianshi.common.BizException;
 import com.tianshi.common.Code;
-import com.tianshi.common.PageResult;
 import com.tianshi.dao.GoodsDao;
 import com.tianshi.entity.Goods;
 import com.tianshi.service.GoodsService;
@@ -10,26 +9,17 @@ import com.tianshi.util.MybatisUtil;
 import org.apache.ibatis.session.SqlSession;
 
 import java.math.BigDecimal;
-import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 
-/** 商品信息：分页查询 + 增删改 + 编号唯一/引用检查 */
+/** 商品信息：列表查询 + 增删改 + 编号唯一/引用检查 */
 public class GoodsServiceImpl implements GoodsService {
 
-    private static final int MAX_PAGE_SIZE = 100;
-
     @Override
-    public PageResult<Goods> page(String keyword, int pageNum, int pageSize) {
-        int num = Math.max(pageNum, 1);
-        int size = Math.min(Math.max(pageSize, 1), MAX_PAGE_SIZE);
+    public List<Goods> list(String keyword) {
         String kw = keyword == null ? null : keyword.trim();
         try (SqlSession session = MybatisUtil.getSession()) {
-            GoodsDao dao = session.getMapper(GoodsDao.class);
-            long total = dao.countByKeyword(kw);
-            List<Goods> list = total == 0 ? Collections.emptyList()
-                    : dao.selectPage(kw, (num - 1) * size, size);
-            return new PageResult<>(total, num, size, list);
+            return session.getMapper(GoodsDao.class).selectList(kw);
         }
     }
 

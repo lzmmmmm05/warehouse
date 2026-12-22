@@ -1,12 +1,13 @@
 package com.tianshi.service;
 
-import com.tianshi.common.PageResult;
 import com.tianshi.entity.Goods;
+
+import java.util.List;
 
 /** 商品信息 */
 public interface GoodsService {
 
-    PageResult<Goods> page(String keyword, int pageNum, int pageSize);
+    List<Goods> list(String keyword);
 
     Goods getById(Long id);
 

@@ -49,7 +49,6 @@ public class AuthServlet extends BaseServlet {
         data.put("username", user.getUsername());
         data.put("realName", user.getRealName());
         data.put("phone", user.getPhone());
-        data.put("status", user.getStatus());
         return Result.ok("登录成功", data);
     }
 

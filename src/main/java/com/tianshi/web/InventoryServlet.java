@@ -11,7 +11,7 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServletRequest;
 
 /**
- * 库存查看：GET /api/inventory/list?pageNum=&pageSize=&keyword=
+ * 库存查看：GET /api/inventory/list?keyword=
  * 库存数量按全部入库单/出库单实时汇总。
  */
 @WebServlet("/api/inventory/*")
@@ -22,7 +22,7 @@ public class InventoryServlet extends BaseServlet {
     @Override
     protected Object handle(String action, HttpServletRequest req) {
         if ("list".equals(action)) {
-            return Result.ok(inventoryService.page(param(req, "keyword"), pageNum(req), pageSize(req)));
+            return Result.ok(inventoryService.list(param(req, "keyword")));
         }
         throw new BizException(Code.NOT_FOUND, "接口不存在：/api/inventory/" + action);
     }

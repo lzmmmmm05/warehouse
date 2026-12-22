@@ -166,7 +166,7 @@ public final class JsonUtil {
     // ---------------------------------------------------------------- 反序列化（仅扁平对象，够登录/注册用）
 
     /**
-     * 解析扁平 JSON 对象：{"username":"admin","password":"123456"} → Map&lt;String,Object&gt;。
+     * 解析扁平 JSON 对象：{"username":"user","password":"123456"} → Map&lt;String,Object&gt;。
      * 支持字符串/数字/布尔/null；嵌套对象与数组按原始文本返回，本项目接口不用。
      */
     public static Map<String, Object> parseObject(String json) {

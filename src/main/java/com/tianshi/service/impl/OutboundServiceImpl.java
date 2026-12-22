@@ -2,7 +2,6 @@ package com.tianshi.service.impl;
 
 import com.tianshi.common.BizException;
 import com.tianshi.common.Code;
-import com.tianshi.common.PageResult;
 import com.tianshi.dao.GoodsDao;
 import com.tianshi.dao.InventoryDao;
 import com.tianshi.dao.OutboundOrderDao;
@@ -17,28 +16,19 @@ import org.apache.ibatis.session.SqlSession;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.util.Collections;
 import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** 出库单：分页、明细、新增（即时校验库存并生效）、删除 */
+/** 出库单：列表、明细、新增（即时校验库存并生效）、删除 */
 public class OutboundServiceImpl implements OutboundService {
 
-    private static final int MAX_PAGE_SIZE = 100;
-
     @Override
-    public PageResult<OutboundOrder> page(String keyword, int pageNum, int pageSize) {
-        int num = Math.max(pageNum, 1);
-        int size = Math.min(Math.max(pageSize, 1), MAX_PAGE_SIZE);
+    public List<OutboundOrder> list(String keyword) {
         String kw = keyword == null ? null : keyword.trim();
         try (SqlSession session = MybatisUtil.getSession()) {
-            OutboundOrderDao dao = session.getMapper(OutboundOrderDao.class);
-            long total = dao.countByKeyword(kw);
-            List<OutboundOrder> list = total == 0 ? Collections.emptyList()
-                    : dao.selectPage(kw, (num - 1) * size, size);
-            return new PageResult<>(total, num, size, list);
+            return session.getMapper(OutboundOrderDao.class).selectList(kw);
         }
     }
 
