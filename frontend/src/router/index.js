@@ -1,3 +1,4 @@
+// 归属：徐培博（公共基础模块）
 import { createRouter, createWebHashHistory } from 'vue-router'
 import { getUser } from '@/utils/auth'
 

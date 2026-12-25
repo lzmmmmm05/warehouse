@@ -21,6 +21,7 @@ import java.util.Set;
  * <p>
  * 支持：Map / Collection / 数组 / 字符串 / 数字 / 布尔 / 日期 / 普通 POJO（走 getter）。
  * 约定：BigDecimal 输出为字符串（金额避免前端浮点误差），见 docs/命名规范.md §3.2。
+  * @author 徐培博（公共基础模块）
  */
 public final class JsonUtil {
 

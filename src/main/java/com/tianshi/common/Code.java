@@ -1,6 +1,7 @@
 package com.tianshi.common;
 
-/** 统一返回码 */
+/** 统一返回码  * @author 徐培博（公共基础模块）
+ */
 public final class Code {
 
     public static final int OK = 200;

@@ -1,3 +1,4 @@
+// 归属：徐培博（公共基础模块）
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { fileURLToPath, URL } from 'node:url'

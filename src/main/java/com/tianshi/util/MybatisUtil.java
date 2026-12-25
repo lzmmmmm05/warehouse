@@ -13,6 +13,7 @@ import java.io.InputStream;
  * <p>
  * 用法：SqlSession session = MybatisUtil.getSession();
  *       try { ...; session.commit(); } finally { session.close(); }
+  * @author 徐培博（公共基础模块）
  */
 public final class MybatisUtil {
 

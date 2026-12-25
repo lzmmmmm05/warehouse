@@ -18,6 +18,7 @@ import java.util.Date;
  * </pre>
  * module 取 URL 模块名（goods / inbound / inventory ...），operation 用中文动作。
  * 日志写失败不影响主业务，内部吞异常并打印。
+  * @author 徐培博（公共基础模块）
  */
 public final class LogUtil {
 

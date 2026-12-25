@@ -12,6 +12,7 @@ import java.util.Map;
 /**
  * 所有 Servlet 的基类：负责 URL 动作分发、参数读取、JSON 输出、异常兜底。
  * 子类只实现 {@link #handle(String, HttpServletRequest)}，不写 SQL、不拼 JSON。
+  * @author 徐培博（公共基础模块）
  */
 public abstract class BaseServlet extends BaseHttpServlet {
 

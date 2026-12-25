@@ -1,3 +1,4 @@
+// 归属：徐培博（公共基础模块）
 export const UNIT_OPTIONS = [
   { itemValue: '1', itemText: '件' },
   { itemValue: '2', itemText: '箱' },

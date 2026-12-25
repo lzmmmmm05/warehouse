@@ -7,6 +7,7 @@ import java.io.IOException;
 
 /**
  * 只做请求转发的薄壳：所有业务 Servlet 通过 BaseServlet 间接继承它。
+  * @author 徐培博（公共基础模块）
  */
 public abstract class BaseHttpServlet extends HttpServlet {
 

@@ -15,6 +15,7 @@ import org.apache.ibatis.session.SqlSession;
  * });
  * </pre>
  * 抛出任意异常都会回滚并把异常继续抛给上层（BaseServlet 转成 500 / BizException 的 code+msg）。
+  * @author 徐培博（公共基础模块）
  */
 public final class TransactionUtil {
 

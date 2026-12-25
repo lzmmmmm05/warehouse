@@ -1,3 +1,4 @@
+// 归属：徐培博（公共基础模块）
 /**
  * 轻量提示（不引入 UI 框架）。需要 Element Plus 时把 toast 换成 ElMessage 即可。
  */

@@ -18,6 +18,7 @@ import java.io.PrintWriter;
 
 /**
  * 登录拦截：/api/auth/** 白名单放行，其余 /api/** 必须已登录，否则 401。
+  * @author 徐培博（公共基础模块）
  */
 public class LoginFilter implements Filter {
 

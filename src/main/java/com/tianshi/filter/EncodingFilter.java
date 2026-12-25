@@ -8,7 +8,8 @@ import javax.servlet.ServletRequest;
 import javax.servlet.ServletResponse;
 import java.io.IOException;
 
-/** 统一 UTF-8 编码，必须排在所有过滤器最前（web.xml 中第一顺位） */
+/** 统一 UTF-8 编码，必须排在所有过滤器最前（web.xml 中第一顺位）  * @author 徐培博（公共基础模块）
+ */
 public class EncodingFilter implements Filter {
 
     @Override

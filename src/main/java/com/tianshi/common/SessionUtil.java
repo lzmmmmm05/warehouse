@@ -7,6 +7,7 @@ import javax.servlet.http.HttpSession;
 
 /**
  * 登录态读写（简化版：只保存当前登录用户，不做角色/权限码）。
+  * @author 徐培博（公共基础模块）
  */
 public final class SessionUtil {
 

@@ -8,6 +8,7 @@ import java.security.SecureRandom;
 /**
  * 密码工具：password = MD5(salt + 明文)，32 位小写；salt 为 32 位随机 hex。
  * 与 sql/02_init_data.sql 里的初始账号算法一致。
+  * @author 徐培博（公共基础模块）
  */
 public final class PasswordUtil {
 

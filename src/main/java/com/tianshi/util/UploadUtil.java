@@ -23,6 +23,7 @@ import java.util.UUID;
  * String url = UploadUtil.save(req, "file", "goods");   // → /upload/goods/xxxx.png
  * </pre>
  * 只允许 jpg/jpeg/png/gif/webp，单文件上限 5MB，文件名用 UUID 防止覆盖与路径穿越。
+  * @author 徐培博（公共基础模块）
  */
 public final class UploadUtil {
 

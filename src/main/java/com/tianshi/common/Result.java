@@ -2,6 +2,7 @@ package com.tianshi.common;
 
 /**
  * 统一响应结构：{ "code": 200, "msg": "ok", "data": ... }
+  * @author 徐培博（公共基础模块）
  */
 public class Result {
 

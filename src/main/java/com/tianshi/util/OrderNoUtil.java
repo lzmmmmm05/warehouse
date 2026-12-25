@@ -15,6 +15,7 @@ import java.util.Date;
  * </pre>
  * 对应 SQL：SELECT MAX(order_no) FROM inbound_order
  *          WHERE order_no LIKE CONCAT('RK', #{date}, '%')
+  * @author 徐培博（公共基础模块）
  */
 public final class OrderNoUtil {
 
